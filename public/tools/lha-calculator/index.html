@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
 
-  <title>Public Health ROI Calculator (Temporarily Offline) - CAPHE</title>
-  <meta name="description" content="The CAPHE Local Health Authority Public Health ROI Calculator is temporarily offline for a scheduled data and methodology update.">
+  <title>The Value of Public Health - CAPHE</title>
+  <meta name="description" content="Explore county public health spending and mortality in the October 2026 California working paper.">
   <link rel="stylesheet" href="/src/frontend/css/style.css?v=12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,31 +56,66 @@
   </nav>
 
   <main id="main-content">
-    <section class="page-header" style="padding: var(--space-2xl) 0;">
-      <div class="container">
-        <h1>Local Health Authority ROI Calculator</h1>
-        <p class="lead">Temporarily Offline for Scheduled Data &amp; Methodology Update</p>
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">The Value of Public Health</h1>
+      <p class="page-subtitle">Explore how county public health spending was associated with mortality in California.</p>
+    </div>
+  </div>
+  <div class="container-content">
+    <section class="section-sm">
+      <div class="card">
+        <h2>The pre-pandemic finding</h2>
+        <p>From 2003 to 2019, $10 more in annual public health spending per resident was associated with <strong>2.38 fewer all-cause deaths per 100,000 residents per year</strong>. The 95% confidence interval was 0.86 to 3.90 fewer.</p>
+        <p>The October 2026 working paper analyzed 943 county-years from 57 California counties.</p>
       </div>
     </section>
-
-    <section class="section">
-      <div class="container" style="max-width: 760px; margin: 0 auto;">
-        <div class="card" style="padding: var(--space-2xl); border-left: 4px solid var(--color-primary);">
-          <h2 style="margin-top: 0; font-size: 1.5rem; color: var(--color-primary);">Scheduled Methodology &amp; Panel Harmonization Update</h2>
-          <p style="line-height: 1.7; color: var(--color-text-secondary); margin-bottom: var(--space-md);">
-            The CAPHE Local Health Authority (LHA) Public Health ROI Calculator and its accompanying methodology documentation are temporarily unavailable online while our research team finalizes a scheduled update to the underlying 2003&ndash;2023 California county public health expenditure panel.
-          </p>
-          <p style="line-height: 1.7; color: var(--color-text-secondary); margin-bottom: var(--space-lg);">
-            The updated tool and working paper will be restored shortly following coauthor and peer-review sign-off. For questions or county technical assistance in the meantime, please contact <a href="mailto:info@caphegroup.org" style="color: var(--color-primary); font-weight: 600;">info@caphegroup.org</a>.
-          </p>
-          <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
-            <a href="/tools/access-explorer" class="btn btn-primary">Explore Medi-Cal Provider Access</a>
-            <a href="/case-studies" class="btn btn-secondary">Browse CAPHE Case Studies</a>
-          </div>
+    <section class="section-sm">
+      <h2>Explore a county spending scenario</h2>
+      <p>The calculator scales the study-wide association using a county population benchmark. Local budget decisions need program-specific costs and evidence.</p>
+      <form id="lha-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="lha-county">California county</label>
+          <select id="lha-county" class="form-select" name="county" disabled>
+            <option value="">Loading counties…</option>
+          </select>
         </div>
+        <div class="form-group">
+          <label class="form-label" for="lha-spending">Additional annual spending for the county</label>
+          <input id="lha-spending" class="form-input" name="spending" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 50,000" aria-describedby="lha-spending-help">
+          <p class="form-hint" id="lha-spending-help">Enter the additional amount in whole dollars. The maximum is $100 per resident (for example, $120,000 total for a county of 1,200 residents).</p>
+        </div>
+        <button type="submit" class="btn btn-primary" disabled>Calculate</button>
+      </form>
+      <p id="lha-message" role="status" aria-live="polite"></p>
+      <div id="lha-result" aria-live="polite"></div>
+    </section>
+    <section class="section-sm">
+      <div class="card">
+        <h2>Other findings from the paper</h2>
+        <ul>
+          <li>In the annual pre-pandemic models, $10 more per resident was associated with 2.84 fewer deaths from nine preventable causes and 1.15 fewer heart disease deaths per 100,000. The outcomes overlap and the estimation samples differ.</li>
+          <li>From 2003 to 2016, a $10 larger increase in spending per resident was associated with a 4.32-per-100,000 larger decline in all-cause mortality across counties. The timing of any benefit remains uncertain.</li>
+          <li>During 2020–2023, $10 more per resident in total public health spending was associated with 2.47 more all-cause deaths per 100,000 annually. Harder-hit counties may have received more emergency aid.</li>
+        </ul>
       </div>
     </section>
-  </main>
+    <section class="section-sm">
+      <div class="card">
+        <h2>Methods and county coverage</h2>
+        <p>The calculator covers the study’s 57 counties. San Francisco is outside the study sample.</p>
+        <p>Read the full assumptions and source details in the <a href="/tools/lha-calculator/methodology">methodology</a>. Questions are welcome through the <a href="/contact">contact page</a>.</p>
+      </div>
+    </section>
+    <noscript>
+      <section class="section-sm">
+        <div class="card">
+          <p>Enable JavaScript to calculate a county scenario. The paper’s findings are available above.</p>
+        </div>
+      </section>
+    </noscript>
+  </div>
+</main>
 
   <footer class="footer" style="background: var(--color-bg-alt); padding: var(--space-xl) 0; margin-top: var(--space-2xl);">
     <div class="container" style="text-align: center; color: var(--color-text-muted);">
@@ -91,5 +126,6 @@
       </p>
     </div>
   </footer>
+  <script defer src="/src/frontend/js/lha-calculator.js"></script>
 </body>
 </html>

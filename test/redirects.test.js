@@ -91,6 +91,16 @@ test('consolidated Methods Lab & Case Study slugs single-hop 301 to canonical pa
   }
 });
 
+test('GET /api/counties/:countyName/roi is offline (503, no estimate payload)', async () => {
+  const r = await get('/api/counties/Alameda/roi?investmentAmount=1000000');
+  assert.equal(r.status, 503, 'legacy ROI endpoint must be offline');
+  const payload = JSON.parse(r.body);
+  assert.equal(typeof payload.error, 'string');
+  assert.match(payload.error, /offline/i, 'error message must state the calculator is offline');
+  assert.equal('results' in payload, false, 'must not return estimate results');
+  assert.equal('methodology' in payload, false, 'must not return methodology');
+});
+
 test('robots.txt disallows /api/ for the default user-agent', async () => {
   const r = await get('/robots.txt');
   assert.equal(r.status, 200);

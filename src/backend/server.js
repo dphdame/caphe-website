@@ -1136,65 +1136,11 @@ app.get('/api/counties/search', (req, res) => {
   res.json({ counties: matches });
 });
 
-// Get ROI estimate for a specific county
+// Legacy ROI endpoint: offline alongside the rest of the calculator.
+// Previous estimate served from git history before this route was suspended.
 app.get('/api/counties/:countyName/roi', (req, res) => {
-  const { countyName } = req.params;
-  const { investmentAmount } = req.query;
-
-  if (!countyData) {
-    return res.status(500).json({ error: 'County data not loaded' });
-  }
-
-  // Find county (case-insensitive)
-  const countyKey = Object.keys(countyData).find(
-    c => c.toLowerCase() === countyName.toLowerCase()
-  );
-
-  if (!countyKey) {
-    return res.status(404).json({ error: 'County not found' });
-  }
-
-  const county = countyData[countyKey];
-  const investment = parseFloat(investmentAmount) || 1000000; // Default $1M
-
-  // Cholette, Patton & Zarate-Gomez (2026) Lewbel IV coefficient
-  // -9.16 deaths per 100,000 per $10 per capita (= -0.916 per $1)
-  const COEFFICIENT = -9.16; // deaths per 100,000 per $10 per capita
-  const VSL = 13600000; // Value of Statistical Life ($13.6M, HHS 2025)
-
-  const perCapitaInvestment = investment / county.population;
-  const perCapitaUnits = perCapitaInvestment / 10; // Convert to $10 units
-
-  // Calculate lives saved
-  const mortalityReduction = Math.abs(COEFFICIENT * perCapitaUnits);
-  const livesSaved = (mortalityReduction / 100000) * county.population;
-
-  // Calculate economic value
-  const economicValue = livesSaved * VSL;
-  const roi = ((economicValue - investment) / investment) * 100;
-  const benefitCostRatio = economicValue / investment;
-
-  res.json({
-    county: countyKey,
-    state: county.state || 'CA',
-    population: county.population,
-    investment: investment,
-    perCapitaInvestment: perCapitaInvestment,
-    results: {
-      livesSavedPerYear: parseFloat(livesSaved.toFixed(2)),
-      mortalityReductionPer100k: parseFloat(mortalityReduction.toFixed(2)),
-      economicValue: parseFloat(economicValue.toFixed(0)),
-      roi: parseFloat(roi.toFixed(1)),
-      benefitCostRatio: parseFloat(benefitCostRatio.toFixed(1)),
-      costPerLifeSaved: parseFloat((investment / livesSaved).toFixed(0))
-    },
-    methodology: {
-      source: 'Cholette, Patton & Zarate-Gomez (2026)',
-      coefficient: COEFFICIENT,
-      coefficientUnit: 'deaths per 100,000 per $10 per capita',
-      vsl: VSL,
-      note: 'Based on Lewbel IV estimation using California county panel data 2003-2023'
-    }
+  return res.status(503).json({
+    error: 'The LHA Public Health ROI Calculator is temporarily offline for a scheduled data and methodology update.'
   });
 });
 

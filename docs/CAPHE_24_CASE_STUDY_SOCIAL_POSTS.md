@@ -1,13 +1,13 @@
 # CAPHE Social Posts: 22 Scheduled Case Studies (Mon/Wed 7:00 AM PST) + 2 Held Paid Family Leave Previews
 
 - **Account:** `CAPHE` (`linkedin.com/company/caphe` & `@caphegroup.org` on Bluesky)
-- **Schedule Cadence:** Every **Monday and Wednesday at 7:00 AM PST**, starting **Monday, November 30, 2026** through **Wednesday, February 24, 2027** (22 scheduled posts, skipping Christmas week Dec 21 & 23 and New Year's week Dec 28 & 30).
+- **Schedule Cadence:** Every **Monday and Wednesday at 7:00 AM PST**, starting **Monday, December 7, 2026** through **Wednesday, March 3, 2027** (22 scheduled posts, skipping Christmas week Dec 21 & 23 and New Year's week Dec 28 & 30).
 - **Held Paid Family Leave Case Studies (PDF Previews Only):** Posts #23 (`selection-into-treatment`) and #24 (`threat-maturation-solutions`) are held off from scheduling and kept in unlisted `noindex` mode with PDF snapshots in `outputs/`.
 
 ---
 
 ## Post #1: In the Model, Most Medi-Cal Renewal Losses Come From Unreturned Mail Forms Over Work Rules (`medicaid-expansion`)
-- **Schedule:** **Mon, Nov 30, 2026 · 7:00 AM PST** (`2026-11-30 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Dec 7, 2026 · 7:00 AM PST** (`2026-12-07 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Program Cost & Impact Model · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/medicaid-expansion
 
@@ -30,7 +30,7 @@ https://www.caphegroup.org/case-studies/medicaid-expansion
 ---
 
 ## Post #2: Two-Year Telehealth Counts Include Earlier Increases in Clinic Use Over Time (`before-after-trap`)
-- **Schedule:** **Wed, Dec 2, 2026 · 7:00 AM PST** (`2026-12-02 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Dec 9, 2026 · 7:00 AM PST** (`2026-12-09 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/before-after-trap
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/medicaid-data-landscape/
@@ -55,7 +55,7 @@ https://www.caphegroup.org/case-studies/before-after-trap
 ---
 
 ## Post #3: Matching Paid Medicaid Claims With Federal and State Ban Lists Finds Providers One List Leaves Out (`measurement-error-claims`)
-- **Schedule:** **Mon, Dec 7, 2026 · 7:00 AM PST** (`2026-12-07 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Dec 14, 2026 · 7:00 AM PST** (`2026-12-14 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/measurement-error-claims
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/medicaid-fraud-labels/
@@ -80,7 +80,7 @@ https://www.caphegroup.org/case-studies/measurement-error-claims
 ---
 
 ## Post #4: Testing Fraud Checks Only on Current Billers Leaves Out Banned Providers Who Stopped Early (`collider-bias`)
-- **Schedule:** **Wed, Dec 9, 2026 · 7:00 AM PST** (`2026-12-09 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Dec 16, 2026 · 7:00 AM PST** (`2026-12-16 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/collider-bias
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/medicaid-fraud-classifier/
@@ -105,7 +105,7 @@ https://www.caphegroup.org/case-studies/collider-bias
 ---
 
 ## Post #5: Minimum Group Sizes and Net Member Losses Help Counties Set Medi-Cal Call Lists (`p-hacking-multiple-testing`)
-- **Schedule:** **Mon, Dec 14, 2026 · 7:00 AM PST** (`2026-12-14 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Jan 4, 2027 · 7:00 AM PST** (`2027-01-04 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/p-hacking-multiple-testing
 
@@ -128,7 +128,7 @@ https://www.caphegroup.org/case-studies/p-hacking-multiple-testing
 ---
 
 ## Post #6: Planning Outreach, Costing State Laws, and Checking Budgets Each Need a Matched Study Method (`study-design-ladder`)
-- **Schedule:** **Wed, Dec 16, 2026 · 7:00 AM PST** (`2026-12-16 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Jan 6, 2027 · 7:00 AM PST** (`2027-01-06 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/study-design-ladder
 
@@ -151,7 +151,7 @@ https://www.caphegroup.org/case-studies/study-design-ladder
 ---
 
 ## Post #7: Fixed Medi-Cal Visit Fees Pay Less Than One Tenth of County Care Worker Costs (`chw-health-outcomes`)
-- **Schedule:** **Mon, Jan 4, 2027 · 7:00 AM PST** (`2027-01-04 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Jan 11, 2027 · 7:00 AM PST** (`2027-01-11 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Program Cost & Impact Model · Community Health Workers
 - **Case Study URL:** https://www.caphegroup.org/case-studies/chw-health-outcomes
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/
@@ -176,7 +176,7 @@ https://www.caphegroup.org/case-studies/chw-health-outcomes
 ---
 
 ## Post #8: Programs With Large Long-Term Health Gains Still Need Plans for Yearly Cash and Reserves (`budget-impact`)
-- **Schedule:** **Wed, Jan 6, 2027 · 7:00 AM PST** (`2027-01-06 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Jan 13, 2027 · 7:00 AM PST** (`2027-01-13 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/budget-impact
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/public-health-spending-regime-shifts/
@@ -201,7 +201,7 @@ https://www.caphegroup.org/case-studies/budget-impact
 ---
 
 ## Post #9: Five-Year Contracts Divide First-Year Care Team Setup Costs Across Five Years of Care (`cost-effectiveness-ratio`)
-- **Schedule:** **Mon, Jan 11, 2027 · 7:00 AM PST** (`2027-01-11 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Jan 18, 2027 · 7:00 AM PST** (`2027-01-18 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Program Cost & Impact Model · Community Health Workers
 - **Case Study URL:** https://www.caphegroup.org/case-studies/cost-effectiveness-ratio
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/
@@ -226,7 +226,7 @@ https://www.caphegroup.org/case-studies/cost-effectiveness-ratio
 ---
 
 ## Post #10: Distinct Healthy-Year and Death-Risk Units Help Counties Compare Care and Prevention (`measuring-health-common-unit`)
-- **Schedule:** **Wed, Jan 13, 2027 · 7:00 AM PST** (`2027-01-13 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Jan 20, 2027 · 7:00 AM PST** (`2027-01-20 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Program Cost & Impact Model · Community Health Workers
 - **Case Study URL:** https://www.caphegroup.org/case-studies/measuring-health-common-unit
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/
@@ -251,7 +251,7 @@ https://www.caphegroup.org/case-studies/measuring-health-common-unit
 ---
 
 ## Post #11: Controlling for Post-Start Clinic Visits Subtracts the Care Step That Reduces Hospital Stays (`classifying-causal-mechanisms`)
-- **Schedule:** **Mon, Jan 18, 2027 · 7:00 AM PST** (`2027-01-18 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Jan 25, 2027 · 7:00 AM PST** (`2027-01-25 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Community Health Workers
 - **Case Study URL:** https://www.caphegroup.org/case-studies/classifying-causal-mechanisms
 
@@ -274,7 +274,7 @@ https://www.caphegroup.org/case-studies/classifying-causal-mechanisms
 ---
 
 ## Post #12: Subtracting Local Rent From Pay Shows High Food Costs Above Poverty Limits (`food-affordability-tradeoffs`)
-- **Schedule:** **Wed, Jan 20, 2027 · 7:00 AM PST** (`2027-01-20 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Jan 27, 2027 · 7:00 AM PST** (`2027-01-27 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Food & Cost of Living
 - **Case Study URL:** https://www.caphegroup.org/case-studies/food-affordability-tradeoffs
 - **Companion TETS Article:** https://tooearlytosay.com/research/food-security/working-poor-silicon-valley/
@@ -299,7 +299,7 @@ https://www.caphegroup.org/case-studies/food-affordability-tradeoffs
 ---
 
 ## Post #13: High Rent and Local Poverty Explain Food Need and Diabetes Rates Better Than Store Miles (`food-insecurity-diabetes`)
-- **Schedule:** **Mon, Jan 25, 2027 · 7:00 AM PST** (`2027-01-25 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Feb 1, 2027 · 7:00 AM PST** (`2027-02-01 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Food & Cost of Living
 - **Case Study URL:** https://www.caphegroup.org/case-studies/food-insecurity-diabetes
 - **Companion TETS Article:** https://tooearlytosay.com/research/food-security/extended-vulnerability-index/
@@ -324,7 +324,7 @@ https://www.caphegroup.org/case-studies/food-insecurity-diabetes
 ---
 
 ## Post #14: Tract Poverty Explains Most of Santa Clara's Food-Need Score Compared With Store Miles (`geographic-variables`)
-- **Schedule:** **Wed, Jan 27, 2027 · 7:00 AM PST** (`2027-01-27 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Feb 3, 2027 · 7:00 AM PST** (`2027-02-03 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Food & Cost of Living
 - **Case Study URL:** https://www.caphegroup.org/case-studies/geographic-variables
 - **Companion TETS Article:** https://tooearlytosay.com/research/food-security/food-desert-myth/
@@ -349,7 +349,7 @@ https://www.caphegroup.org/case-studies/geographic-variables
 ---
 
 ## Post #15: Fixed Medi-Cal Visit Fees Do Not Meet City Clinic Costs While Poor Inland Areas Lack Care (`identical-data-opposite-policies`)
-- **Schedule:** **Mon, Feb 1, 2027 · 7:00 AM PST** (`2027-02-01 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Feb 8, 2027 · 7:00 AM PST** (`2027-02-08 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Food & Cost of Living
 - **Case Study URL:** https://www.caphegroup.org/case-studies/identical-data-opposite-policies
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/
@@ -374,7 +374,7 @@ https://www.caphegroup.org/case-studies/identical-data-opposite-policies
 ---
 
 ## Post #16: Changes in Data Counting Rules Change Food-Access Scores Even When Store Counts Stay the Same (`threat-measurement-instrumentation`)
-- **Schedule:** **Wed, Feb 3, 2027 · 7:00 AM PST** (`2027-02-03 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Feb 10, 2027 · 7:00 AM PST** (`2027-02-10 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · Food & Cost of Living
 - **Case Study URL:** https://www.caphegroup.org/case-studies/threat-measurement-instrumentation
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/ebt-verification-methodology/
@@ -399,7 +399,7 @@ https://www.caphegroup.org/case-studies/threat-measurement-instrumentation
 ---
 
 ## Post #17: Combining Pandemic Aid With Routine County Health Budgets Mixes Relief Grants With Pre-2020 Links (`reverse-causation-feedback`)
-- **Schedule:** **Mon, Feb 8, 2027 · 7:00 AM PST** (`2027-02-08 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Feb 15, 2027 · 7:00 AM PST** (`2027-02-15 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/reverse-causation-feedback
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/public-health-spending-regime-shifts/
@@ -424,7 +424,7 @@ https://www.caphegroup.org/case-studies/reverse-causation-feedback
 ---
 
 ## Post #18: Routine County Health Spending Links With Lower Death Rates Outside Pandemic Grant Years (`observational-to-experimental`)
-- **Schedule:** **Wed, Feb 10, 2027 · 7:00 AM PST** (`2027-02-10 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Feb 17, 2027 · 7:00 AM PST** (`2027-02-17 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** California Data Brief · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/observational-to-experimental
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/public-health-spending-regime-shifts/
@@ -449,7 +449,7 @@ https://www.caphegroup.org/case-studies/observational-to-experimental
 ---
 
 ## Post #19: County Health Spending Links Show Higher Value Than Cost Under Three Federal Rates If Causal (`sensitivity-analysis-cea`)
-- **Schedule:** **Mon, Feb 15, 2027 · 7:00 AM PST** (`2027-02-15 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Feb 22, 2027 · 7:00 AM PST** (`2027-02-22 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/sensitivity-analysis-cea
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/public-health-spending-regime-shifts/
@@ -474,7 +474,7 @@ https://www.caphegroup.org/case-studies/sensitivity-analysis-cea
 ---
 
 ## Post #20: Five-Year County Averages Separate Lasting Rural Death Risk From High One-Year Rates (`threat-regression-to-mean`)
-- **Schedule:** **Wed, Feb 17, 2027 · 7:00 AM PST** (`2027-02-17 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Feb 24, 2027 · 7:00 AM PST** (`2027-02-24 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/threat-regression-to-mean
 - **Companion TETS Article:** https://tooearlytosay.com/research/health-policy/public-health-spending-regime-shifts/
@@ -499,7 +499,7 @@ https://www.caphegroup.org/case-studies/threat-regression-to-mean
 ---
 
 ## Post #21: Checking Telehealth With Other Medicaid Care Shows Distinct Growth Rates as More Adults Join (`threat-history-solutions`)
-- **Schedule:** **Mon, Feb 22, 2027 · 7:00 AM PST** (`2027-02-22 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Mon, Mar 1, 2027 · 7:00 AM PST** (`2027-03-01 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · Medi-Cal & Claims
 - **Case Study URL:** https://www.caphegroup.org/case-studies/threat-history-solutions
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/when-to-use-did/
@@ -524,7 +524,7 @@ https://www.caphegroup.org/case-studies/threat-history-solutions
 ---
 
 ## Post #22: Wide Error Ranges Before a Policy Can Miss Slow Differences in County Trends (`parallel-trends-power`)
-- **Schedule:** **Wed, Feb 24, 2027 · 7:00 AM PST** (`2027-02-24 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
+- **Schedule:** **Wed, Mar 3, 2027 · 7:00 AM PST** (`2027-03-03 07:00 PST`) · **Status:** `SCHEDULED (CAPHE)`
 - **Topic:** Evidence Guide · County Health Budgets
 - **Case Study URL:** https://www.caphegroup.org/case-studies/parallel-trends-power
 - **Companion TETS Article:** https://tooearlytosay.com/research/methodology/parallel-trends-sensitivity/

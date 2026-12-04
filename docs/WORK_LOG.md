@@ -1,13 +1,13 @@
 # CAPHE Website Work Log
 
-## 2026-11-28: Cross-LLM Social Queue Overhaul (`Nov 30 – Feb 24`), `llms.txt` Sync & Dec 2 Presentation Alignment
+## 2026-11-28: Cross-LLM Social Queue Overhaul (`Dec 7 – Mar 3`), `llms.txt` Sync & Dec 2 Presentation Alignment
 
 - **Conversation Link:** [CAPHE `v243` Social Queue & Dec 2 Deck Alignment (`6b755618-9257-4fa3-8968-1e4af84bdb41`)](conversation://6b755618-9257-4fa3-8968-1e4af84bdb41)
 - **Transcript Path:** `/Users/vserver/.gemini/antigravity/brain/6b755618-9257-4fa3-8968-1e4af84bdb41/.system_generated/logs/transcript.jsonl`
 
 ### Completed
 - **22 Scheduled Social Posts + 2 Held Paid Family Leave Previews (`scripts/schedule_caphe_posts.js`, `docs/caphe_scheduled_posts_2026_2027.json`, `docs/CAPHE_24_CASE_STUDY_SOCIAL_POSTS.md`, `docs/social-scheduler.html`, `outputs/caphe_website_manager_posts.json`):**
-  - Rescheduled all **22 public case studies** at `Mon/Wed 7:00 AM PST` starting **Monday, November 30, 2026** through **Wednesday, February 24, 2027**, skipping Christmas week (`2026-12-21`, `2026-12-23`) and New Year's week (`2026-12-28`, `2026-12-30`).
+  - Rescheduled all **22 public case studies** at `Mon/Wed 7:00 AM PST` starting **Monday, December 7, 2026** through **Wednesday, March 3, 2027**, skipping Christmas week (`2026-12-21`, `2026-12-23`) and New Year's week (`2026-12-28`, `2026-12-30`).
   - Rebuilt all 24 LinkedIn posts (`Mean FK = 6.32`, `max = 7.31`, `120–144` prose words) and added dedicated `<= 285`-char `blueskyText` (`Mean FK = 5.80`, `max = 8.14`) from the `v243` ground-truth manifest—eliminating all retired pre-AJPH numbers (`9.16`, `124.6:1`, `-28.4`, `-8.11`, mixed `$407,006` cash+QALY totals), `/methods-lab` links, metaphors, em-dashes, and second-person pronouns, and enforcing `v243` epistemic labels and econometric fencing (`adj. p = 0.067` on 13-yr `-4.32/100K/yr`, conditional `if causal` VSL framing, operational `25%` SDI reserve goal).
   - Upgraded `docs/social-scheduler.html` with dual LinkedIn/Bluesky preview/edit/copy/export support and exact-hash (`seedTextHash` / `seedBlueskyHash` + `PRIOR_SEED_HASHES`) `localStorage` migration (`352/352` assertions passing in Codex verification).
 - **`public/llms.txt` Alignment:** Replaced `"mortality returns"` on the `/case-studies` entry with observationally accurate `v243` wording and added the 3 brief types (`What California Data Show`, `Program Cost & Impact Models`, `How to Check Policy Studies`), keeping `/tools/chw-county-story` omitted as requested.

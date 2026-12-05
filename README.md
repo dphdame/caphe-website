@@ -12,10 +12,10 @@ California public health economists work in fragmented institutions: county depa
 
 ## What's in the box
 
-### Interactive tools (2)
+### Interactive tool & methodology notes
 
-- **[Medi-Cal Access Explorer](https://www.caphegroup.org/tools/access-explorer)**: county-level access maps with on-the-fly filtering and benchmarking. Source: `public/tools/access-explorer/`.
-- **[The Value of Public Health (Spending and Mortality Calculator)](https://www.caphegroup.org/tools/lha-calculator)**: county spending and mortality scenario preview based on Victoria Cholette's October 2026 working paper (`2003–2019`, `57` California counties, `noindex, nofollow` preview) with documented methodology page. Source: `public/tools/lha-calculator/`.
+- **[Medi-Cal Access Explorer](https://www.caphegroup.org/tools/access-explorer)**: county-level access maps with on-the-fly filtering and benchmarking across all 58 California counties. Source: `public/tools/access-explorer/`.
+- **[Spending and Mortality Methodology Note](https://www.caphegroup.org/tools/lha-calculator/methodology)**: source and model documentation for Victoria Cholette's October 2026 working paper (`2003–2019`, `57` California counties, `noindex, nofollow`). Legacy `/tools/lha-calculator` URLs redirect (`301`) to `/case-studies/reverse-causation-feedback`.
 
 ### Methods labs (37)
 

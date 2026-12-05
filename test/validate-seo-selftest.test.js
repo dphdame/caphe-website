@@ -7,16 +7,21 @@ const V = require('../scripts/validate-seo');
 // against the exact edge cases the 6 code-review findings exposed, so a future
 // refactor that breaks one of them fails loudly instead of silently.
 
-test('redirectingRefs flags trailing-slash, .html, and legacy /methods-lab in href and absolute forms', () => {
+test('redirectingRefs flags trailing-slash, .html, legacy /methods-lab, and retired /tools/lha-calculator in href and absolute forms', () => {
   const hits = V.redirectingRefs(`
     <a href="/case-studies/">x</a>
     <a href="/methods-lab">legacy</a>
+    <a href="/tools/lha-calculator">retired-calc</a>
+    <a href="https://www.caphegroup.org/tools/lha-calculator">retired-calc-abs</a>
+    <a href="/tools/lha-calculator/methodology">kept-methodology</a>
     <a href="/about.html">y</a>
     <meta property="og:url" content="https://www.caphegroup.org/tools/access-explorer/">
     <link href="https://www.caphegroup.org/resources.html">
   `);
   assert.ok(hits.includes('/case-studies/'));
   assert.ok(hits.includes('/methods-lab'));
+  assert.ok(hits.includes('/tools/lha-calculator'));
+  assert.ok(!hits.includes('/tools/lha-calculator/methodology'));
   assert.ok(hits.includes('/about.html'));
   assert.ok(hits.includes('/tools/access-explorer/'));
   assert.ok(hits.includes('/resources.html'));

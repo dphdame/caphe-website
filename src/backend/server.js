@@ -93,6 +93,9 @@ app.use((req, res, next) => {
   if (normalizedPath === '/pfl-calculator' || normalizedPath === '/pfl-simulator' || normalizedPath === '/tools/pfl-calculator') {
     return res.redirect(301, '/tools/pfl-simulator' + qs);
   }
+  if (normalizedPath === '/tools/lha-calculator') {
+    return res.redirect(301, '/case-studies/reverse-causation-feedback' + qs);
+  }
 
   // Redirect .html URLs to clean URLs (301 for SEO)
   if (urlPath.endsWith('.html')) {

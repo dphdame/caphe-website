@@ -8,13 +8,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
 const H = require('./_helpers');
-const calc = require('../src/frontend/js/lha-calculator');
 const schedule = require('../data/peer-review-schedule.json');
 
 const ORIGIN = 'https://www.caphegroup.org';
 const LINKEDIN = 'https://www.linkedin.com/company/california-association-of-public-health-economists/';
-const CALCULATOR = '/tools/lha-calculator';
-const CALCULATOR_LABEL = 'Spending and Mortality Calculator';
+const RETIRED_CALCULATOR = '/tools/lha-calculator';
+const RETIRED_CALCULATOR_LABEL = 'Spending and Mortality Calculator';
 const PEER_REVIEW_MODULE = path.join(H.ROOT, 'src/frontend/js/peer-review.js');
 const ORG_PAGES = [
   'contact.html', 'programs.html', 'peer-review.html', 'membership.html',
@@ -78,7 +77,7 @@ function normalizeLocalUrl(value, base = ORIGIN) {
 
 function noindexSchemaReferences({ itemListsOnly = false } = {}) {
   const pages = publicPages();
-  const excluded = new Set([CALCULATOR, '/tools/pfl-simulator']);
+  const excluded = new Set([RETIRED_CALCULATOR, '/tools/pfl-simulator']);
   for (const { file, html } of pages) {
     if ((html.match(/<meta\b[^>]*>/gi) || []).some(tag =>
       /^(?:robots|googlebot)$/i.test(attr(tag, 'name') || '') &&
@@ -169,20 +168,16 @@ function assertHomepageCard() {
   const home = H.read(path.join(H.PUBLIC, 'index.html'));
   const models = home.match(/<section\b[^>]*\bid=["']interactive-models["'][^>]*>([\s\S]*?)<\/section>/i)?.[1];
   assert.ok(models, 'missing #interactive-models');
-  const stale = decode(models).match(/Temporarily offline|Updating Data|opacity:\s*0\.85|ROI Calculator|Lewbel|return[\s-]+on[\s-]+investment/gi);
-  assert.deepStrictEqual(stale, null, 'interactive models section contains retired copy or offline styling');
+  const stale = decode(models).match(/Temporarily offline|Updating Data|opacity:\s*0\.85|ROI Calculator|Spending and Mortality Calculator|Explore a County Scenario|Lewbel|return[\s-]+on[\s-]+investment/gi);
+  assert.deepStrictEqual(stale, null, 'interactive models section contains retired calculator or offline copy');
+  assert.doesNotMatch(models, /href=["']\/tools\/lha-calculator["']/i, 'homepage must not spotlight retired /tools/lha-calculator');
   const cards = models.split(/<div\b[^>]*\bclass=["'](?:[^"']*\s)?card(?:\s[^"']*)?["'][^>]*>/i).slice(1);
-  const card = cards.find(section => /href=["']\/tools\/lha-calculator["']/.test(section));
-  assert.ok(card, 'Model 1 must be an active card linking to ' + CALCULATOR);
+  assert.strictEqual(cards.length, 1, '#interactive-models should spotlight Access Explorer as CAPHE’s single interactive county tool');
+  const card = cards[0];
+  assert.match(card, /href=["']\/tools\/access-explorer["']/i, 'featured interactive model must link to /tools/access-explorer');
   const copy = visibleText(card);
-  const study = calc.STUDY;
-  for (const fact of [study.author, study.date, study.status, ...study.period.split('–'),
-    String(study.counties), '$' + study.spendingUnit, study.perResidentUnit.toLocaleString('en-US'),
-    study.point.toFixed(2), study.lower.toFixed(2), study.upper.toFixed(2), '95% CI',
-    '$100', 'observational', 'per resident', 'all-cause deaths', 'per year', 'Explore a County Scenario']) {
-    assert.ok(copy.includes(fact), 'Model 1 is missing ' + fact);
-  }
-  assert.match(copy, /program.specific evidence|(?:does not|cannot) measure (?:any )?(?:single|individual) program/i);
+  assert.ok(copy.includes('Medi-Cal Provider Access Explorer'), 'featured card missing Medi-Cal Provider Access Explorer title');
+  assert.ok(copy.includes('Open Access Explorer'), 'featured card missing Open Access Explorer CTA');
 }
 
 function assertSchemaEntities() {
@@ -222,10 +217,8 @@ function assertSitemapExclusion() {
   const match = source.match(/\b(?:const|let|var)\s+EXCLUDE_PATTERNS\s*=\s*(\[[\s\S]*?^\s*\])/m);
   assert.ok(match, 'missing EXCLUDE_PATTERNS');
   const patterns = vm.runInNewContext(match[1], {}, { timeout: 1000 });
-  for (const page of ['index.html', 'methodology.html']) {
-    assert.ok(patterns.some(pattern => pattern.test('tools/lha-calculator/' + page)),
-      'missing explicit calculator sitemap exclusion for ' + page);
-  }
+  assert.ok(patterns.some(pattern => pattern.test('tools/lha-calculator/methodology.html')),
+    'missing explicit sitemap exclusion for tools/lha-calculator/methodology.html');
 }
 
 function assertCalendarPage(file) {
@@ -331,7 +324,7 @@ function pruningFixture() {
 }
 
 function registerTests() {
-  test('homepage Model 1 matches the October working paper and links to a live preview', assertHomepageCard);
+  test('homepage spotlights Medi-Cal Provider Access Explorer without retired calculator card', assertHomepageCard);
   test('all public JSON-LD omits same-origin noindex targets', () => {
     assert.deepStrictEqual(noindexSchemaReferences(), []);
   });
@@ -365,30 +358,16 @@ function registerTests() {
     }];
     assert.deepStrictEqual(pages.filter(({ html }) => />\s*ROI Calculator\s*</i.test(html)).map(({ file }) => file), []);
   });
-  test('all 50 scoped pages have the approved calculator link in nav and footer', () => {
-    const scoped = new Set([
-      '404.html', 'about.html', 'admin.html', 'case-studies/index.html', 'contact.html',
-      'dashboard.html', 'documents.html', 'index.html', 'login.html', 'membership.html',
-      'membership/community.html', 'membership/professional.html', 'past-events.html',
-      'peer-review.html', 'privacy.html', 'programs.html', 'recordings.html', 'reset-password.html',
-      'resources.html', 'resources/health-economics-data-sources/index.html', 'settings.html',
-      'terms.html', 'tools/access-explorer/index.html', 'tools/access-explorer/methodology.html',
-      'tools/lha-calculator/index.html', 'tools/lha-calculator/methodology.html',
-      ...H.tutorialSlugs().map(slug => 'case-studies/' + slug + '/index.html'),
-    ]);
-    assert.ok(scoped.size >= 50, 'expected coverage of the 50 original pages');
-    const missing = [];
-    for (const file of scoped) {
-      const html = H.read(path.join(H.PUBLIC, file));
-      for (const region of ['nav', 'footer']) {
-        const block = html.match(new RegExp('<' + region + '\\b[^>]*>[\\s\\S]*?<\\/' + region + '>', 'i'))?.[0] || '';
-        if (![...block.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].some(([, tag, label]) =>
-          attr(tag, 'href') === CALCULATOR && visibleText(label) === CALCULATOR_LABEL)) {
-          missing.push(file + ' ' + region);
-        }
-      }
-    }
-    assert.deepStrictEqual(missing, []);
+  test('no public page or Option C template links to the retired calculator in nav, footer, or body', () => {
+    const pages = [...publicPages(), {
+      file: 'scripts/render_option_c.js',
+      html: H.read(path.join(H.ROOT, 'scripts/render_option_c.js')),
+    }];
+    const offenders = pages.filter(({ html }) =>
+      /href=["']\/tools\/lha-calculator\/?(?:["'?#])/i.test(html) ||
+      new RegExp('>\\s*' + RETIRED_CALCULATOR_LABEL + '\\s*<', 'i').test(html)
+    ).map(({ file }) => file);
+    assert.deepStrictEqual(offenders, []);
   });
   test('pages with shared navigation expose a mobile toggle and its script', () => {
     const missing = publicPages().filter(({ html }) => {
@@ -400,18 +379,19 @@ function registerTests() {
     });
     assert.deepStrictEqual(missing.map(({ file }) => file), []);
   });
-  test('calculator references in Access Explorer and the data sources hub use current framing', () => {
-    const explorer = visibleText(H.bodyMinusChrome(H.read(path.join(H.PUBLIC, 'tools/access-explorer/index.html'))));
-    const sources = visibleText(H.bodyMinusChrome(H.read(path.join(H.PUBLIC, 'resources/health-economics-data-sources/index.html'))));
+  test('Access Explorer and the data sources hub route spending/mortality readers to Case Studies and Access Explorer', () => {
+    const explorerHtml = H.bodyMinusChrome(H.read(path.join(H.PUBLIC, 'tools/access-explorer/index.html')));
+    const sourcesHtml = H.bodyMinusChrome(H.read(path.join(H.PUBLIC, 'resources/health-economics-data-sources/index.html')));
+    const explorer = visibleText(explorerHtml);
+    const sources = visibleText(sourcesHtml);
     for (const copy of [explorer, sources]) {
-      assert.ok(copy.includes(CALCULATOR_LABEL));
+      assert.ok(!copy.includes(RETIRED_CALCULATOR_LABEL));
       assert.doesNotMatch(copy, /Public Health ROI Calculator/);
     }
-    assert.match(explorer, /2003\s*(?:[-–]|to)\s*2019/);
-    assert.match(explorer, /observational association between county public health spending and all-cause mortality across 57 California counties/i);
-    assert.match(sources, /examine study designs and local cost models.*explore county benchmarks/i);
+    assert.match(explorerHtml, /href=["']\/case-studies\/reverse-causation-feedback["']/i);
+    assert.match(sourcesHtml, /href=["']\/tools\/access-explorer["']/i);
   });
-  test('sitemap exclusions explicitly cover both calculator preview pages', assertSitemapExclusion);
+  test('sitemap exclusions explicitly cover the methodology note', assertSitemapExclusion);
 
   test('schedule manifest records the approved last-Wednesday dates and time', () => {
     const confirmed = ['2026-12-30', '2027-01-27', '2027-02-24', '2027-03-31', '2027-04-28'];

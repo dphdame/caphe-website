@@ -41,9 +41,24 @@ before(async () => {
 after(() => { if (srv) srv.kill('SIGKILL'); });
 
 test('canonical clean URLs serve 200', async () => {
-  for (const p of ['/', '/about', '/case-studies', '/case-studies/chw-health-outcomes', '/tools/lha-calculator', '/tools/pfl-simulator']) {
+  for (const p of ['/', '/about', '/case-studies', '/case-studies/chw-health-outcomes', '/tools/access-explorer', '/tools/lha-calculator/methodology', '/tools/pfl-simulator']) {
     assert.equal((await get(p)).status, 200, `${p} should be 200`);
   }
+});
+
+test('retired /tools/lha-calculator single-hop 301s to /case-studies/reverse-causation-feedback', async () => {
+  for (const p of ['/tools/lha-calculator', '/tools/lha-calculator/', '/tools/lha-calculator/index.html']) {
+    assert.deepEqual(
+      await get(p).then(r => [r.status, r.location]),
+      [301, '/case-studies/reverse-causation-feedback'],
+      p
+    );
+  }
+  assert.deepEqual(
+    await get('/tools/lha-calculator?utm_source=deck').then(r => [r.status, r.location]),
+    [301, '/case-studies/reverse-causation-feedback?utm_source=deck'],
+    'query string preserved on redirect'
+  );
 });
 
 test('/pfl-calculator and /pfl-simulator aliases single-hop 301 to /tools/pfl-simulator', async () => {

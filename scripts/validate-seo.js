@@ -67,6 +67,18 @@ function redirectingRefs(content) {
   )) {
     refs.push(m[1]);
   }
+  // retired /tools/lha-calculator calculator route (301s to /case-studies/reverse-causation-feedback; /tools/lha-calculator/methodology stays 200)
+  for (const m of content.matchAll(/(?:href|src)=["'](\/tools\/lha-calculator)(?:[/?#][^"']*)?["']/gi)) {
+    const full = m[0];
+    if (!/\/tools\/lha-calculator\/methodology\b/i.test(full)) {
+      refs.push('/tools/lha-calculator');
+    }
+  }
+  for (const m of content.matchAll(
+    /https:\/\/www\.caphegroup\.org(\/tools\/lha-calculator)(?:\/)?(?=[?"')>\s#]|$)/gi
+  )) {
+    refs.push('/tools/lha-calculator');
+  }
   // /assets/* is served statically and never redirects — exclude uniformly.
   return refs.filter(r => !r.startsWith('/assets/'));
 }
@@ -137,6 +149,7 @@ function internalPathResolves(p) {
   // Normalize a trailing slash away (server 301s /about/ -> /about, /case-studies/ -> /case-studies).
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   if (p === '/methods-lab') return fs.existsSync(path.join(PUBLIC_DIR, 'case-studies', 'index.html'));
+  if (p === '/tools/lha-calculator') return fs.existsSync(path.join(PUBLIC_DIR, 'case-studies', 'reverse-causation-feedback', 'index.html'));
   if (p.startsWith('/methods-lab/')) {
     const sub = p.slice('/methods-lab/'.length);
     if (labSlugSet().has(sub)) return true;

@@ -39,15 +39,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // Check if user is authenticated
 async function checkSettingsAuth() {
-  if (!initSupabase()) {
-    window.location.href = '/login';
+  if (!await initSupabase()) {
+    window.location.href = '/login?redirect=/settings';
     return false;
   }
 
   const { data: { session } } = await supabaseClient.auth.getSession();
 
   if (!session) {
-    window.location.href = '/login';
+    window.location.href = '/login?redirect=/settings';
     return false;
   }
 

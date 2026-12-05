@@ -2138,13 +2138,27 @@ app.get('/api/auth/status', async (req, res) => {
 // HEALTH CHECK & SUPABASE KEEPALIVE
 // =============================================
 
-// Check Supabase connectivity
+// Check Supabase connectivity (runs a real lightweight table query so Supabase free-tier sees SQL activity)
 async function checkSupabaseHealth() {
   if (!supabaseUrl) {
     return { status: 'unconfigured', message: 'SUPABASE_URL not set' };
   }
 
   try {
+    if (supabaseAdmin) {
+      const { error } = await supabaseAdmin
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .limit(1);
+      if (!error) {
+        return { status: 'healthy', httpStatus: 200 };
+      }
+      const errMsg = error.message || '';
+      if (/fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|network/i.test(errMsg)) {
+        return { status: 'down', error: errMsg };
+      }
+    }
+
     const response = await fetch(`${supabaseUrl}/rest/v1/`, {
       method: 'HEAD',
       headers: {

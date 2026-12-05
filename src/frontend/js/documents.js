@@ -23,15 +23,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // Check if user is authenticated
 async function checkDashboardAuth() {
-  if (!initSupabase()) {
-    window.location.href = '/login';
+  if (!await initSupabase()) {
+    window.location.href = '/login?redirect=/documents';
     return false;
   }
 
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
 
   if (!session) {
-    window.location.href = '/login';
+    window.location.href = '/login?redirect=/documents';
     return false;
   }
 
@@ -44,7 +44,7 @@ async function loadDocuments() {
   if (!container) return;
 
   try {
-    const { data: documents, error } = await supabase
+    const { data: documents, error } = await supabaseClient
       .from('documents')
       .select('*')
       .eq('feedback_enabled', true)
@@ -135,9 +135,9 @@ async function submitFeedback(e, documentId) {
   submitBtn.textContent = 'Submitting...';
 
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabaseClient.auth.getUser();
 
-    const { error } = await supabase
+    const { error } = await supabaseClient
       .from('document_feedback')
       .insert({
         document_id: documentId,

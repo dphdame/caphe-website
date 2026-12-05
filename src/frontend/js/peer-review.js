@@ -154,9 +154,7 @@ function escapePeerHtml(str) {
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', async () => {
-    if (!await checkDashboardAuth()) {
-      return;
-    }
+    pruneExpiredPeerReviewElements(document);
 
     const logoutLink = document.getElementById('logout-link');
     if (logoutLink) {
@@ -166,13 +164,16 @@ if (typeof document !== 'undefined') {
       });
     }
 
+    if (!await checkDashboardAuth()) {
+      showSignInRequiredMessage();
+      return;
+    }
+
     const isProfessional = await checkProfessionalMember();
     if (!isProfessional) {
       showProfessionalOnlyMessage();
       return;
     }
-
-    pruneExpiredPeerReviewElements(document);
 
     const form = document.getElementById('peer-review-form');
     if (form) {
@@ -186,7 +187,7 @@ if (typeof document !== 'undefined') {
 // Check if user is a professional member
 async function checkProfessionalMember() {
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabaseClient.auth.getUser();
     if (!user) return false;
 
     const membershipTier = user.user_metadata?.membership_tier;
@@ -194,6 +195,24 @@ async function checkProfessionalMember() {
   } catch (error) {
     console.error('Error checking membership:', error);
     return false;
+  }
+}
+
+function showSignInRequiredMessage() {
+  const formContainer = document.querySelector('.peer-review-form-container');
+  if (formContainer) {
+    formContainer.innerHTML = `
+      <div class="card" style="text-align: center; padding: var(--space-2xl);">
+        <h2 style="margin-bottom: var(--space-md);">Member Sign-In Required</h2>
+        <p class="text-muted" style="max-width: 440px; margin: 0 auto var(--space-lg);">
+          Monthly Peer Review presentation slots are open to CAPHE Professional Members on the last Wednesday of each month (12:00 – 1:00 PM PT). Sign in to request an upcoming slot or apply for Professional Membership.
+        </p>
+        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+          <a href="/login?redirect=/peer-review" class="btn btn-primary">Sign In to Request a Slot</a>
+          <a href="/membership/professional" class="btn btn-outline-dark">Apply for Professional Membership</a>
+        </div>
+      </div>
+    `;
   }
 }
 
@@ -231,19 +250,17 @@ function showProfessionalOnlyMessage() {
 
 // Check if user is authenticated
 async function checkDashboardAuth() {
-  if (!initSupabase()) {
-    window.location.href = '/login';
+  if (!await initSupabase()) {
     return false;
   }
 
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    window.location.href = '/login';
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    return Boolean(session);
+  } catch (err) {
+    console.error('Peer review auth check failed:', err);
     return false;
   }
-
-  return true;
 }
 
 // Handle form submission
@@ -274,9 +291,9 @@ async function handleSubmitRequest(e) {
   submitBtn.textContent = 'Submitting...';
 
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabaseClient.auth.getUser();
 
-    const { error } = await supabase
+    const { error } = await supabaseClient
       .from('peer_review_requests')
       .insert({
         user_id: user.id,
@@ -310,9 +327,9 @@ async function loadMyRequests() {
   if (!container) return;
 
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabaseClient.auth.getUser();
 
-    const { data: requests, error } = await supabase
+    const { data: requests, error } = await supabaseClient
       .from('peer_review_requests')
       .select('*')
       .eq('user_id', user.id)

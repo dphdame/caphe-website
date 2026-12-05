@@ -56,13 +56,19 @@
 
       const token = params.get('token') || hashParams.get('access_token');
       const type = params.get('type') || hashParams.get('type');
-      const next = params.get('next') || '/dashboard';
+      const rawNext = params.get('next');
+      const next = (rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//')) ? rawNext : '/dashboard';
       const error = params.get('error') || hashParams.get('error');
       const errorDescription = params.get('error_description') || hashParams.get('error_description');
 
       // Check for errors
       if (error) {
         showError(errorDescription || error);
+        return;
+      }
+
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) {
+        showError('Login service is temporarily unavailable. Please try again shortly.');
         return;
       }
 
@@ -119,10 +125,17 @@
       document.getElementById('status-detail').style.display = 'none';
 
       const errorContainer = document.getElementById('error-container');
-      errorContainer.innerHTML = `
-        <p>${message}</p>
-        <p style="margin-top: var(--space-md);"><a href="/login">Return to Login</a></p>
-      `;
+      errorContainer.textContent = '';
+      const msgP = document.createElement('p');
+      msgP.textContent = message;
+      const linkP = document.createElement('p');
+      linkP.style.marginTop = 'var(--space-md)';
+      const backLink = document.createElement('a');
+      backLink.href = '/login';
+      backLink.textContent = 'Return to Login';
+      linkP.appendChild(backLink);
+      errorContainer.appendChild(msgP);
+      errorContainer.appendChild(linkP);
       errorContainer.classList.remove('hidden');
     }
 

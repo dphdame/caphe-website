@@ -3,32 +3,41 @@
  * Uses Supabase for member authentication
  */
 
-// Supabase configuration loaded from /api/config.js (Origin-gated)
 let SUPABASE_URL = (window.CAPHE_CONFIG && window.CAPHE_CONFIG.supabaseUrl) || '';
 let SUPABASE_ANON_KEY = (window.CAPHE_CONFIG && window.CAPHE_CONFIG.supabaseAnonKey) || '';
 
 let supabaseClient = null;
+let configLoadPromise = null;
 
-// Lazy-load /api/config.js if not yet present, then populate the keys
+// Lazy-load /api/config.js once if not yet present, then populate the keys
 async function ensureConfigLoaded() {
   if (window.CAPHE_CONFIG) {
     SUPABASE_URL = window.CAPHE_CONFIG.supabaseUrl || '';
     SUPABASE_ANON_KEY = window.CAPHE_CONFIG.supabaseAnonKey || '';
     return;
   }
-  await new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = '/api/config.js';
-    s.onload = resolve;
-    s.onerror = () => reject(new Error('Failed to load /api/config.js'));
-    document.head.appendChild(s);
-  }).catch((e) => console.error('CAPHE config load failed:', e));
+  if (!configLoadPromise) {
+    configLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/api/config.js';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Failed to load /api/config.js'));
+      document.head.appendChild(s);
+    }).catch((e) => {
+      console.error('CAPHE config load failed:', e);
+      configLoadPromise = null;
+    });
+  }
+  await configLoadPromise;
   SUPABASE_URL = (window.CAPHE_CONFIG && window.CAPHE_CONFIG.supabaseUrl) || '';
   SUPABASE_ANON_KEY = (window.CAPHE_CONFIG && window.CAPHE_CONFIG.supabaseAnonKey) || '';
 }
 
-// Initialize Supabase client
+// Initialize Supabase client (singleton)
 async function initSupabase() {
+  if (supabaseClient) {
+    return true;
+  }
   await ensureConfigLoaded();
   if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -37,15 +46,25 @@ async function initSupabase() {
   return false;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('Auth.js loaded');
-  console.log('window.supabase available:', !!window.supabase);
+function safeRedirectTarget(rawRedirect, fallback = '/dashboard') {
+  if (typeof rawRedirect === 'string' && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')) {
+    return rawRedirect;
+  }
+  return fallback;
+}
 
+function setStatusMessage(el, message, colorVar) {
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = colorVar || '';
+  el.classList.remove('hidden');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('login-form');
   const forgotPassword = document.getElementById('forgot-password');
 
   if (loginForm) {
-    console.log('Login form found, attaching handler');
     loginForm.addEventListener('submit', handleLogin);
   }
 
@@ -53,38 +72,35 @@ document.addEventListener('DOMContentLoaded', () => {
     forgotPassword.addEventListener('click', handleForgotPassword);
   }
 
-  // Check if already logged in
-  checkAuth();
+  if (window.location.pathname === '/login') {
+    checkAuth();
+  }
 });
 
 // Check authentication status
 async function checkAuth() {
-  if (!initSupabase()) {
-    console.log('Supabase not configured - member area disabled');
-    return;
+  if (!await initSupabase()) {
+    return null;
   }
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-
-  if (session) {
-    // User is logged in - redirect to intended destination or dashboard
-    if (window.location.pathname === '/login') {
-      const params = new URLSearchParams(window.location.search);
-      const redirect = params.get('redirect');
-      // Only allow redirects to same-origin paths starting with /
-      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
-        window.location.href = redirect;
-      } else {
-        window.location.href = '/dashboard';
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) {
+      if (window.location.pathname === '/login') {
+        const params = new URLSearchParams(window.location.search);
+        window.location.href = safeRedirectTarget(params.get('redirect'), '/dashboard');
       }
+      return session.user || null;
     }
+  } catch (err) {
+    console.error('Auth session check failed:', err);
   }
+  return null;
 }
 
 // Handle login
 async function handleLogin(e) {
   e.preventDefault();
-  console.log('handleLogin called');
 
   const form = e.target;
   const statusDiv = document.getElementById('login-status');
@@ -92,48 +108,36 @@ async function handleLogin(e) {
 
   const email = form.email.value;
   const password = form.password.value;
-  console.log('Attempting login for:', email);
 
-  // Check if Supabase is configured
-  if (!initSupabase()) {
-    console.log('Supabase init failed');
-    statusDiv.innerHTML = '<p style="color: var(--color-warning);">Member login is not yet configured. Please contact us to join.</p>';
-    statusDiv.classList.remove('hidden');
+  if (!await initSupabase()) {
+    setStatusMessage(
+      statusDiv,
+      'Member login is not yet configured. Please contact info@caphegroup.org to join.',
+      'var(--color-warning)'
+    );
     return;
   }
 
-  console.log('Supabase initialized, calling signInWithPassword...');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Signing in...';
 
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const { error } = await supabaseClient.auth.signInWithPassword({
       email,
       password
     });
 
-    console.log('Supabase response - data:', data, 'error:', error);
-
     if (error) throw error;
 
-    // Success - redirect to intended destination or dashboard
-    console.log('Login successful, redirecting...');
     const params = new URLSearchParams(window.location.search);
-    const redirect = params.get('redirect');
-    // Only allow redirects to same-origin paths starting with /
-    if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
-      window.location.href = redirect;
-    } else {
-      window.location.href = '/dashboard';
-    }
+    window.location.href = safeRedirectTarget(params.get('redirect'), '/dashboard');
   } catch (error) {
     console.error('Login error:', error);
-    let msg = error.message;
+    let msg = (error && error.message) ? String(error.message) : 'Sign-in failed.';
     if (msg === 'Failed to fetch' || msg.includes('fetch failed') || msg.includes('NetworkError')) {
-      msg = 'Login service is temporarily unavailable. Please try again in a few minutes or contact info@caphegroup.org if the issue persists.';
+      msg = 'Member login database is currently waking up or offline. Please try again in a couple of minutes or email info@caphegroup.org.';
     }
-    statusDiv.innerHTML = `<p style="color: var(--color-error);">${msg}</p>`;
-    statusDiv.classList.remove('hidden');
+    setStatusMessage(statusDiv, msg, 'var(--color-error)');
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Sign In';
@@ -144,18 +148,17 @@ async function handleLogin(e) {
 async function handleForgotPassword(e) {
   e.preventDefault();
 
-  const email = document.getElementById('email').value;
+  const emailInput = document.getElementById('email');
+  const email = emailInput ? emailInput.value.trim() : '';
   const statusDiv = document.getElementById('login-status');
 
   if (!email) {
-    statusDiv.innerHTML = '<p style="color: var(--color-warning);">Please enter your email address first.</p>';
-    statusDiv.classList.remove('hidden');
+    setStatusMessage(statusDiv, 'Please enter your email address above first.', 'var(--color-warning)');
     return;
   }
 
-  if (!initSupabase()) {
-    statusDiv.innerHTML = '<p style="color: var(--color-warning);">Password reset is not configured. Please contact us.</p>';
-    statusDiv.classList.remove('hidden');
+  if (!await initSupabase()) {
+    setStatusMessage(statusDiv, 'Password reset is not configured. Please email info@caphegroup.org.', 'var(--color-warning)');
     return;
   }
 
@@ -166,20 +169,21 @@ async function handleForgotPassword(e) {
 
     if (error) throw error;
 
-    statusDiv.innerHTML = '<p style="color: var(--color-success);">Password reset email sent! Check your inbox.</p>';
-    statusDiv.classList.remove('hidden');
+    setStatusMessage(statusDiv, 'Password reset email sent! Check your inbox.', 'var(--color-success)');
   } catch (error) {
-    statusDiv.innerHTML = `<p style="color: var(--color-error);">${error.message}</p>`;
-    statusDiv.classList.remove('hidden');
+    let msg = (error && error.message) ? String(error.message) : 'Could not send reset email.';
+    if (msg === 'Failed to fetch' || msg.includes('fetch failed') || msg.includes('NetworkError')) {
+      msg = 'Member login database is currently waking up or offline. Please try again shortly or email info@caphegroup.org.';
+    }
+    setStatusMessage(statusDiv, msg, 'var(--color-error)');
   }
 }
 
-// Logout function (for use on dashboard)
+// Logout function (for use on dashboard and portal pages)
 async function logout() {
   try {
-    // Ensure Supabase is initialized
     if (!supabaseClient) {
-      initSupabase();
+      await initSupabase();
     }
     if (supabaseClient) {
       await supabaseClient.auth.signOut();
@@ -187,17 +191,20 @@ async function logout() {
   } catch (error) {
     console.error('Logout error:', error);
   }
-  // Always redirect to login
   window.location.href = '/login';
 }
 
 // Check session for protected pages (used by admin.js, dashboard.js)
 async function checkSession() {
-  if (!initSupabase()) {
-    console.log('Supabase not configured');
+  if (!await initSupabase()) {
     return null;
   }
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  return session;
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    return session || null;
+  } catch (error) {
+    console.error('Session check failed:', error);
+    return null;
+  }
 }

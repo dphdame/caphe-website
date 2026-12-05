@@ -430,7 +430,7 @@ function registerTests() {
     const html = H.read(path.join(H.PUBLIC, 'peer-review.html'));
     assertLandmarks(html);
     for (const name of ['main', 'peer-review']) {
-      assert.ok(html.includes('/src/frontend/js/' + name + '.js?v=13'), 'missing cache bust for ' + name);
+      assert.match(html, new RegExp('/src/frontend/js/' + name + '\\.js\\?v=\\d+'), 'missing cache bust for ' + name);
     }
   });
   test('formatIsoDateMonthDay renders calendar dates in both local and UTC environments', () => {

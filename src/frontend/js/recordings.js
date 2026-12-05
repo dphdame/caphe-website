@@ -1,14 +1,13 @@
 /**
  * CAPHE Website - Recordings Page Logic
+ * Keeps public embedded webinars accessible to all visitors while loading
+ * any additional member-portal recordings when signed in.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Check authentication
-  if (!await checkDashboardAuth()) {
-    return;
-  }
+  // Always enable filter tabs for public visitors
+  setupFilterTabs();
 
-  // Set up logout link
   const logoutLink = document.getElementById('logout-link');
   if (logoutLink) {
     logoutLink.addEventListener('click', async (e) => {
@@ -17,29 +16,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Set up filter tabs
-  setupFilterTabs();
-
-  // Load recordings
-  await loadRecordings();
+  if (await initSupabase()) {
+    try {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        await loadRecordings();
+      }
+    } catch (err) {
+      console.log('Member recordings check skipped:', err.message);
+    }
+  }
 });
-
-// Check if user is authenticated
-async function checkDashboardAuth() {
-  if (!initSupabase()) {
-    window.location.href = '/login';
-    return false;
-  }
-
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    window.location.href = '/login';
-    return false;
-  }
-
-  return true;
-}
 
 // Set up filter tab clicks
 function setupFilterTabs() {
@@ -54,10 +41,10 @@ function setupFilterTabs() {
   });
 }
 
-// Load recordings from database
+// Load member recordings from database and append non-duplicate entries
 async function loadRecordings() {
   try {
-    const { data: recordings, error } = await supabase
+    const { data: recordings, error } = await supabaseClient
       .from('recordings')
       .select('*')
       .order('date', { ascending: false });
@@ -72,28 +59,63 @@ async function loadRecordings() {
   }
 }
 
-// Render recordings grid
+function escapeRecHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Render recordings grid (preserving existing static public webinars)
 function renderRecordings(recordings) {
   const grid = document.getElementById('recordings-grid');
   if (!grid) return;
 
-  grid.innerHTML = recordings.map(rec => `
-    <div class="card recording-card" data-category="${rec.category || 'webinar'}">
-      <div class="recording-thumbnail">
-        <img src="https://img.youtube.com/vi/${getYouTubeId(rec.video_url)}/hqdefault.jpg" alt="${rec.title}">
-        <div class="play-overlay">&#9658;</div>
-      </div>
-      <div class="recording-info">
-        <span class="recording-category">${rec.category || 'Webinar'}</span>
-        <h3 class="recording-title">${rec.title}</h3>
-        <p class="recording-description">${rec.description || ''}</p>
-        <div class="recording-meta">
-          ${rec.date ? new Date(rec.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : ''}
+  const existingHtml = grid.innerHTML;
+  const appended = recordings
+    .filter(rec => {
+      const ytId = getYouTubeId(rec.video_url);
+      return !ytId || !existingHtml.includes(ytId);
+    })
+    .map(rec => {
+      const ytId = escapeRecHtml(getYouTubeId(rec.video_url));
+      const safeTitle = escapeRecHtml(rec.title);
+      const safeDesc = escapeRecHtml(rec.description || '');
+      const safeCat = escapeRecHtml(rec.category || 'webinar');
+      const safeDate = rec.date
+        ? new Date(rec.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        : '';
+      return `
+        <div class="card recording-card" data-category="${safeCat}" data-video-url="${escapeRecHtml(rec.video_url)}" data-video-title="${safeTitle}">
+          <div class="recording-thumbnail">
+            <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${safeTitle}">
+            <div class="play-overlay">&#9658;</div>
+          </div>
+          <div class="recording-info">
+            <span class="recording-category">${safeCat}</span>
+            <h3 class="recording-title">${safeTitle}</h3>
+            <p class="recording-description">${safeDesc}</p>
+            <div class="recording-meta">${escapeRecHtml(safeDate)}</div>
+            <a href="#" class="btn btn-outline-dark mt-md js-watch-recording">Watch Recording</a>
+          </div>
         </div>
-        <a href="#" class="btn btn-outline-dark mt-md" onclick="openRecording('${rec.video_url}', '${rec.title.replace(/'/g, "\\'")}'); return false;">Watch Recording</a>
-      </div>
-    </div>
-  `).join('');
+      `;
+    }).join('');
+
+  if (appended) {
+    grid.insertAdjacentHTML('beforeend', appended);
+    grid.querySelectorAll('.js-watch-recording').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const card = btn.closest('.recording-card');
+        if (card) {
+          openRecording(card.dataset.videoUrl, card.dataset.videoTitle);
+        }
+      });
+    });
+  }
 }
 
 // Extract YouTube video ID from URL
@@ -107,7 +129,8 @@ function getYouTubeId(url) {
 function filterRecordings(category) {
   const cards = document.querySelectorAll('.recording-card');
   cards.forEach(card => {
-    if (category === 'all' || card.dataset.category === category) {
+    const cardCat = card.dataset.category || 'webinar';
+    if (category === 'all' || cardCat === category) {
       card.style.display = '';
     } else {
       card.style.display = 'none';
@@ -115,23 +138,25 @@ function filterRecordings(category) {
   });
 }
 
-// Open recording in modal or new tab
+// Open recording in modal
 function openRecording(videoUrl, title) {
   const youtubeId = getYouTubeId(videoUrl);
   if (youtubeId) {
-    // Open in a simple modal
     const modal = document.createElement('div');
     modal.className = 'video-modal';
     modal.innerHTML = `
-      <div class="video-modal-overlay" onclick="this.parentElement.remove()"></div>
+      <div class="video-modal-overlay"></div>
       <div class="video-modal-content">
-        <button class="video-modal-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
-        <h3>${title}</h3>
+        <button class="video-modal-close" aria-label="Close video">&times;</button>
+        <h3 class="video-modal-title"></h3>
         <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+          <iframe src="https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1" frameborder="0" allowfullscreen allow="autoplay"></iframe>
         </div>
       </div>
     `;
+    modal.querySelector('.video-modal-title').textContent = title || 'Recording';
+    modal.querySelector('.video-modal-overlay').addEventListener('click', () => modal.remove());
+    modal.querySelector('.video-modal-close').addEventListener('click', () => modal.remove());
     document.body.appendChild(modal);
   }
 }

@@ -1546,7 +1546,7 @@ ${JSON.stringify(faqLd, null, 2)}
           <a href="/resources" class="nav-link active">Resources &#9662;</a>
           <div class="nav-dropdown-menu">
             <a href="/case-studies">Case Studies</a>
-            <a href="/resources#external-resources">External Resources</a>
+            <a href="/resources/health-economics-data-sources">Data Sources</a>
             <a href="/tools/access-explorer">Access Explorer</a>
           </div>
         </div>
@@ -1726,7 +1726,7 @@ ${relatedLinksHtml}
         <div>
           <h4>Resources</h4>
           <a href="/case-studies">Case Studies</a>
-          <a href="/resources#external-resources">External Resources</a>
+          <a href="/resources/health-economics-data-sources">Data Sources</a>
           <a href="/tools/access-explorer">Access Explorer</a>
         </div>
         <div>

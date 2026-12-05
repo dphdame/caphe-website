@@ -358,16 +358,32 @@ function registerTests() {
     }];
     assert.deepStrictEqual(pages.filter(({ html }) => />\s*ROI Calculator\s*</i.test(html)).map(({ file }) => file), []);
   });
-  test('no public page or Option C template links to the retired calculator in nav, footer, or body', () => {
+  test('no public page or Option C template links to the retired calculator or removed External Resources anchor', () => {
     const pages = [...publicPages(), {
       file: 'scripts/render_option_c.js',
       html: H.read(path.join(H.ROOT, 'scripts/render_option_c.js')),
     }];
     const offenders = pages.filter(({ html }) =>
       /href=["']\/tools\/lha-calculator\/?(?:["'?#])/i.test(html) ||
-      new RegExp('>\\s*' + RETIRED_CALCULATOR_LABEL + '\\s*<', 'i').test(html)
+      new RegExp('>\\s*' + RETIRED_CALCULATOR_LABEL + '\\s*<', 'i').test(html) ||
+      /href=["']\/resources#external-resources["']/i.test(html) ||
+      />\s*External Resources\s*</i.test(html)
     ).map(({ file }) => file);
     assert.deepStrictEqual(offenders, []);
+  });
+  test('resources.html showcases the three core CAPHE resources without the legacy External Resources grid', () => {
+    const html = H.read(path.join(H.PUBLIC, 'resources.html'));
+    assert.doesNotMatch(html, /id=["']external-resources["']/i);
+    const body = H.bodyMinusChrome(html);
+    for (const target of ['/case-studies', '/tools/access-explorer', '/resources/health-economics-data-sources']) {
+      assert.ok(new RegExp('href=["\']' + target + '["\']', 'i').test(body), 'resources.html missing card for ' + target);
+    }
+  });
+  test('data-sources hub includes accessible related reference directories note', () => {
+    const html = H.bodyMinusChrome(H.read(path.join(H.PUBLIC, 'resources/health-economics-data-sources/index.html')));
+    for (const domain of ['ispor.org', 'tuftsmedicalcenter.org', 'countyhealthrankings.org']) {
+      assert.ok(html.includes(domain), 'data-sources hub missing reference link to ' + domain);
+    }
   });
   test('pages with shared navigation expose a mobile toggle and its script', () => {
     const missing = publicPages().filter(({ html }) => {

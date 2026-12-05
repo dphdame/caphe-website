@@ -108,3 +108,22 @@ test('validate-seo.js exits 0 on HEAD (no ERRORS; warnings allowed)', () => {
   assert.ok(!threw, `validator exited non-zero (has ERRORS):\n${out}`);
   assert.doesNotMatch(out, /❌ ERRORS \([1-9]/, 'validator reported errors');
 });
+
+const { assertSchemaCheck, noindexSchemaReferences, staleLinkedinFiles } = require('./pho-item1-fixes.test');
+const { assertTransportContract } = require('./contact-pho-ux-and-api.test');
+
+test('REG-2026-12-05-a: JSON-LD ItemLists omit noindex targets', () => {
+  assert.deepStrictEqual(noindexSchemaReferences({ itemListsOnly: true }), []);
+});
+
+test('REG-2026-12-05-b: published LinkedIn references omit the dead CAPHE company slug', () => {
+  assert.deepStrictEqual(staleLinkedinFiles(), []);
+});
+
+test('REG-2026-12-05-c: the organization schema generator reports no marker drift', () => {
+  assertSchemaCheck();
+});
+
+test('REG-2026-12-05-d: contact fails closed without a transport and includes organization when sent', async () => {
+  await assertTransportContract();
+});

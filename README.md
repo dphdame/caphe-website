@@ -12,10 +12,10 @@ California public health economists work in fragmented institutions: county depa
 
 ## What's in the box
 
-### Production calculators (2)
+### Interactive tools (2)
 
-- **[Medi-Cal Access Explorer](https://caphegroup.org/tools/access-explorer/)** — county-level access maps with on-the-fly filtering and benchmarking. Source: `public/tools/access-explorer/`.
-- **[Public Health ROI Calculator](https://caphegroup.org/tools/lha-calculator/)** — Local Health Authority return-on-investment estimator with documented methodology page. Source: `public/tools/lha-calculator/`.
+- **[Medi-Cal Access Explorer](https://www.caphegroup.org/tools/access-explorer)**: county-level access maps with on-the-fly filtering and benchmarking. Source: `public/tools/access-explorer/`.
+- **[The Value of Public Health (Spending and Mortality Calculator)](https://www.caphegroup.org/tools/lha-calculator)**: county spending and mortality scenario preview based on Victoria Cholette's October 2026 working paper (`2003–2019`, `57` California counties, `noindex, nofollow` preview) with documented methodology page. Source: `public/tools/lha-calculator/`.
 
 ### Methods labs (37)
 
@@ -126,20 +126,20 @@ heroku config:set SUPABASE_URL=... SUPABASE_ANON_KEY=... \
   SUPABASE_SERVICE_ROLE_KEY=... BREVO_API_KEY=...
 ```
 
-**Deploy is manual and is NOT triggered by a GitHub merge.** The Heroku remote is
-named `origin` (`git.heroku.com/caphegroup`); GitHub is `github`. Always deploy the
-reviewed tip:
+**Deploy is manual and is NOT triggered by a GitHub merge.** Remotes are `origin`
+(private backup repository), `github` (`github.com/dphdame/caphe-website`), and
+`heroku` (`git.heroku.com/caphegroup`). Always deploy the reviewed tip:
 
 ```bash
 git fetch github master
 git checkout master && git reset --hard github/master   # match the merged tip
-git push origin master                                   # deploy to Heroku
+git push heroku master                                   # deploy to Heroku
 heroku releases -a caphegroup -n 1                        # verify the SHA
 ```
 
 The `pre-push` hook enforces **deploy-parity**: it refuses to push to Heroku unless
 local `HEAD` equals `github/master` (this prevents the 2026-07-04 stale-deploy
-incident). Intentional hotfix override: `ALLOW_DEPLOY_DIVERGENCE=1 git push origin master`.
+incident). Intentional hotfix override: `ALLOW_DEPLOY_DIVERGENCE=1 git push heroku master`.
 
 `Procfile` declares a single `web` dyno running `src/backend/server.js`.
 

@@ -1,13 +1,14 @@
 #!/bin/bash
 # Deploy-parity gate (REG-2026-07-04-f).
 #
-# The Heroku remote (`origin` = git.heroku.com/caphegroup) is a DEPLOY target, and
-# `git push origin master` ships whatever local master is. On 2026-07-04 that shipped
+# The Heroku remote (`heroku` = git.heroku.com/caphegroup; `origin` is the private backup
+# repository and `github` is github.com/dphdame/caphe-website) is a DEPLOY target, and
+# `git push heroku master` ships whatever local master is. On 2026-07-04 that shipped
 # a stale, unreviewed local commit to prod (v217). This gate refuses to deploy unless
 # local HEAD == the reviewed/merged tip on GitHub (`github/master`).
 #
 # Usage:  scripts/check-deploy-parity.sh
-# Escape hatch (intentional hotfix, logged):  ALLOW_DEPLOY_DIVERGENCE=1 git push origin master
+# Escape hatch (intentional hotfix, logged):  ALLOW_DEPLOY_DIVERGENCE=1 git push heroku master
 set -euo pipefail
 
 GITHUB_REMOTE="${GITHUB_REMOTE:-github}"
@@ -34,8 +35,8 @@ if [ "$LOCAL_HEAD" != "$REVIEWED" ]; then
   echo "    $GITHUB_REMOTE/$GITHUB_BRANCH : $REVIEWED" >&2
   echo "" >&2
   echo "    Deploy the reviewed tip instead:" >&2
-  echo "      git fetch $GITHUB_REMOTE $GITHUB_BRANCH && git reset --hard $GITHUB_REMOTE/$GITHUB_BRANCH && git push origin master" >&2
-  echo "    Or, for an intentional hotfix: ALLOW_DEPLOY_DIVERGENCE=1 git push origin master" >&2
+  echo "      git fetch $GITHUB_REMOTE $GITHUB_BRANCH && git reset --hard $GITHUB_REMOTE/$GITHUB_BRANCH && git push heroku master" >&2
+  echo "    Or, for an intentional hotfix: ALLOW_DEPLOY_DIVERGENCE=1 git push heroku master" >&2
   exit 1
 fi
 

@@ -13,9 +13,16 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const CODE_PARENT = fs.existsSync(path.join(ROOT, '..', 'Mcaid'))
+  ? path.resolve(ROOT, '..')
+  : path.join(os.homedir(), 'code');
+const PROJECTS_PARENT = fs.existsSync(path.resolve(ROOT, '..', '..', 'Projects', 'FoodSecurity'))
+  ? path.resolve(ROOT, '..', '..', 'Projects')
+  : path.join(os.homedir(), 'Projects');
 const LAB_DIR = path.join(ROOT, 'public', 'case-studies');
 
 function verifyAllCaseStudiesAndFigures() {
@@ -72,7 +79,7 @@ function verifyAllCaseStudiesAndFigures() {
   assert(Math.round((1841 / 6136) * 100) === 30, 'medicaid-expansion bar 4');
 
   // Pipeline 3: Medicaid Claims, Telehealth & Fraud Screening (Mcaid)
-  const fraudJsonPath = path.join(ROOT, '..', 'Mcaid', '05_fraud_detection', 'paper', 'output', 'results.json');
+  const fraudJsonPath = path.join(CODE_PARENT, 'Mcaid', '05_fraud_detection', 'paper', 'output', 'results.json');
   const fraudJson = JSON.parse(fs.readFileSync(fraudJsonPath, 'utf8'));
   assertClose(fraudJson.prospective_auc, 0.724, 0.001, 'Mcaid prospective_auc');
   assertClose(fraudJson.active_subset_auc, 0.442, 0.001, 'Mcaid active_subset_auc');
@@ -92,7 +99,7 @@ function verifyAllCaseStudiesAndFigures() {
   assert(Math.round((fraudJson.post_paid_per_month_median / fraudJson.post_paid_per_month_median) * 100) === 100, 'measurement-error-claims bar 3');
 
   // Pipeline 4: 57-County Local Health Jurisdiction Mortality & Exposure Horizons
-  const ajphTexPath = path.join(ROOT, '..', 'Value_of_Public_Health', 'paper', 'ajph_submission.tex');
+  const ajphTexPath = path.join(CODE_PARENT, 'Value_of_Public_Health', 'paper', 'ajph_submission.tex');
   const wave3Path = path.join(ROOT, 'scripts', 'build_wave3_track1_track3.js');
   const wave4aPath = path.join(ROOT, 'scripts', 'build_wave4a_track2.js');
   const wave4bPath = path.join(ROOT, 'scripts', 'build_wave4b_track4.js');
@@ -104,7 +111,7 @@ function verifyAllCaseStudiesAndFigures() {
   }
 
   // Pipeline 5: Food Security, EBT Verification & Cost-of-Living
-  const foodSecRoot = path.resolve(ROOT, '..', '..', 'Projects', 'FoodSecurity');
+  const foodSecRoot = path.join(PROJECTS_PARENT, 'FoodSecurity');
   const regStatsCsv = fs.readFileSync(path.join(foodSecRoot, 'analysis', 'outputs', 'regression_model_statistics.csv'), 'utf8');
   const regResCsv = fs.readFileSync(path.join(foodSecRoot, 'analysis', 'outputs', 'regression_results_poverty_distance.csv'), 'utf8');
   const vulnMeta = JSON.parse(fs.readFileSync(path.join(foodSecRoot, 'data', 'processed', 'extended_vulnerability_index_SNAP_VERIFIED_20251029_metadata.json'), 'utf8'));

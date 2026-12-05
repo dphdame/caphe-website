@@ -2,39 +2,186 @@
  * CAPHE Website - Peer Review Page Logic
  */
 
-document.addEventListener('DOMContentLoaded', async () => {
-  // Check authentication
-  if (!await checkDashboardAuth()) {
-    return;
+const SHORT_MONTHS = Object.freeze([
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+]);
+
+const PEER_REVIEW_CUTOFF_HOUR_PT = 13;
+
+function parseIsoDateParts(isoStr) {
+  if (typeof isoStr !== 'string') return null;
+  const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() + 1 !== month ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return { year, month, day };
+}
+
+function formatIsoDateMonthDay(isoStr) {
+  const raw = typeof isoStr === 'string' ? isoStr.trim() : '';
+  const dateOnly = /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(raw) ? raw.slice(0, 10) : raw;
+  const parts = parseIsoDateParts(dateOnly);
+  if (!parts) return String(isoStr || '');
+  return `${SHORT_MONTHS[parts.month - 1]} ${parts.day}`;
+}
+
+function getPacificCalendarParts(nowDate = new Date()) {
+  const d = nowDate instanceof Date ? nowDate : new Date(nowDate);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(d);
+  const map = {};
+  for (const p of parts) {
+    if (p.type !== 'literal') map[p.type] = Number(p.value);
+  }
+  return {
+    year: map.year,
+    month: map.month,
+    day: map.day,
+    hour: map.hour === 24 ? 0 : map.hour,
+    minute: map.minute || 0
+  };
+}
+
+function isPeerSessionAvailablePT(isoStr, nowDate = new Date()) {
+  const target = parseIsoDateParts(isoStr);
+  if (!target) return false;
+  const pt = getPacificCalendarParts(nowDate);
+  const targetKey = target.year * 10000 + target.month * 100 + target.day;
+  const nowKey = pt.year * 10000 + pt.month * 100 + pt.day;
+  if (nowKey < targetKey) return true;
+  if (nowKey > targetKey) return false;
+  return pt.hour < PEER_REVIEW_CUTOFF_HOUR_PT;
+}
+
+function pruneExpiredPeerReviewElements(root, nowDate = new Date()) {
+  if (!root || typeof root.querySelectorAll !== 'function') {
+    return { chipsRemaining: 0, primaryOptionsRemaining: 0, secondaryOptionsRemaining: 0 };
   }
 
-  // Set up logout link
-  const logoutLink = document.getElementById('logout-link');
-  if (logoutLink) {
-    logoutLink.addEventListener('click', async (e) => {
-      e.preventDefault();
-      await logout();
-    });
+  let chipsRemaining = 0;
+  const chips = Array.from(root.querySelectorAll('[data-peer-date]'));
+  for (const chip of chips) {
+    const dateVal = chip.getAttribute('data-peer-date') || '';
+    if (!isPeerSessionAvailablePT(dateVal, nowDate)) {
+      if (typeof chip.remove === 'function') chip.remove();
+      else if (chip.parentNode) chip.parentNode.removeChild(chip);
+    } else {
+      chipsRemaining += 1;
+    }
   }
 
-  // Check if user is a professional member
-  const isProfessional = await checkProfessionalMember();
-  if (!isProfessional) {
-    showProfessionalOnlyMessage();
-    return;
+  function pruneSelect(selectEl) {
+    if (!selectEl) return 0;
+    let validCount = 0;
+    const options = Array.from(selectEl.querySelectorAll('option'));
+    for (const opt of options) {
+      const val = (opt.getAttribute('value') ?? opt.value ?? '').trim();
+      if (!val) continue;
+      if (!isPeerSessionAvailablePT(val, nowDate)) {
+        if (typeof opt.remove === 'function') opt.remove();
+        else if (opt.parentNode) opt.parentNode.removeChild(opt);
+      } else {
+        validCount += 1;
+      }
+    }
+    return validCount;
   }
 
-  // Meeting dates are now hardcoded in HTML (last Wednesday of each month)
+  const select1 = typeof root.getElementById === 'function'
+    ? root.getElementById('meeting-date')
+    : root.querySelector('#meeting-date');
+  const select2 = typeof root.getElementById === 'function'
+    ? root.getElementById('meeting-date-2')
+    : root.querySelector('#meeting-date-2');
 
-  // Set up form submission
-  const form = document.getElementById('peer-review-form');
-  if (form) {
-    form.addEventListener('submit', handleSubmitRequest);
+  const primaryOptionsRemaining = pruneSelect(select1);
+  const secondaryOptionsRemaining = pruneSelect(select2);
+
+  if (select2 && secondaryOptionsRemaining <= 1) {
+    if (typeof select2.removeAttribute === 'function') select2.removeAttribute('required');
+    select2.required = false;
   }
 
-  // Load user's existing requests
-  await loadMyRequests();
-});
+  if (select1 && primaryOptionsRemaining === 0) {
+    const form = (typeof root.getElementById === 'function' ? root.getElementById('peer-review-form') : null) ||
+                 (typeof root.querySelector === 'function' ? root.querySelector('#peer-review-form') : null);
+    const submitBtn = form && typeof form.querySelector === 'function'
+      ? form.querySelector('button[type="submit"]')
+      : (typeof root.querySelector === 'function' ? root.querySelector('button[type="submit"]') : null);
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      if (typeof submitBtn.setAttribute === 'function') submitBtn.setAttribute('disabled', 'disabled');
+    }
+    const statusEl = (typeof root.getElementById === 'function' ? root.getElementById('form-status') : null) ||
+                     (typeof root.querySelector === 'function' ? root.querySelector('#form-status') : null);
+    if (statusEl) {
+      statusEl.textContent = 'Next session dates are being scheduled. Email info@caphegroup.org.';
+      if (statusEl.classList && typeof statusEl.classList.remove === 'function') {
+        statusEl.classList.remove('hidden');
+      }
+    }
+  }
+
+  return { chipsRemaining, primaryOptionsRemaining, secondaryOptionsRemaining };
+}
+
+function escapePeerHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!await checkDashboardAuth()) {
+      return;
+    }
+
+    const logoutLink = document.getElementById('logout-link');
+    if (logoutLink) {
+      logoutLink.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await logout();
+      });
+    }
+
+    const isProfessional = await checkProfessionalMember();
+    if (!isProfessional) {
+      showProfessionalOnlyMessage();
+      return;
+    }
+
+    pruneExpiredPeerReviewElements(document);
+
+    const form = document.getElementById('peer-review-form');
+    if (form) {
+      form.addEventListener('submit', handleSubmitRequest);
+    }
+
+    await loadMyRequests();
+  });
+}
 
 // Check if user is a professional member
 async function checkProfessionalMember() {
@@ -43,7 +190,6 @@ async function checkProfessionalMember() {
     if (!user) return false;
 
     const membershipTier = user.user_metadata?.membership_tier;
-    // Accept both 'professional' and legacy 'member'
     return membershipTier === 'professional' || membershipTier === 'member';
   } catch (error) {
     console.error('Error checking membership:', error);
@@ -67,7 +213,6 @@ function showProfessionalOnlyMessage() {
     `;
   }
 
-  // Also update the sidebar
   const infoContainer = document.querySelector('.peer-review-info');
   if (infoContainer) {
     infoContainer.innerHTML = `
@@ -108,12 +253,22 @@ async function handleSubmitRequest(e) {
   const form = e.target;
   const statusDiv = document.getElementById('form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const originalLabel = submitBtn ? submitBtn.textContent : 'Submit Request';
 
   const meetingDate = form.meeting_date.value;
   const meetingDate2 = form.meeting_date_2.value;
-  const slotsRequested = parseInt(form.slots_requested.value);
+  const slotsRequested = parseInt(form.slots_requested.value, 10);
   const topic = form.topic.value;
   const description = form.description.value;
+
+  if (!isPeerSessionAvailablePT(meetingDate) || (meetingDate2 && !isPeerSessionAvailablePT(meetingDate2))) {
+    pruneExpiredPeerReviewElements(document);
+    if (statusDiv) {
+      statusDiv.textContent = 'One of your selected dates has passed. Please choose an upcoming session date.';
+      statusDiv.classList.remove('hidden');
+    }
+    return;
+  }
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'Submitting...';
@@ -126,7 +281,7 @@ async function handleSubmitRequest(e) {
       .insert({
         user_id: user.id,
         meeting_date: meetingDate,
-        meeting_date_2: meetingDate2,
+        meeting_date_2: meetingDate2 || null,
         slots_requested: slotsRequested,
         topic: topic,
         description: description,
@@ -135,19 +290,17 @@ async function handleSubmitRequest(e) {
 
     if (error) throw error;
 
-    statusDiv.innerHTML = '<p style="color: var(--color-success);">Request submitted! You\'ll receive confirmation via email.</p>';
+    statusDiv.textContent = 'Request submitted. You will receive confirmation via email.';
     statusDiv.classList.remove('hidden');
     form.reset();
 
-    // Reload requests list
     await loadMyRequests();
-
   } catch (error) {
-    statusDiv.innerHTML = `<p style="color: var(--color-error);">${error.message}</p>`;
+    statusDiv.textContent = error.message || 'Could not submit request. Please try again.';
     statusDiv.classList.remove('hidden');
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit Request';
+    submitBtn.textContent = originalLabel;
   }
 }
 
@@ -169,13 +322,13 @@ async function loadMyRequests() {
 
     if (requests && requests.length > 0) {
       container.innerHTML = requests.map(req => `
-        <div class="request-item ${req.status}">
+        <div class="request-item ${escapePeerHtml(req.status)}">
           <div class="request-date">
-            ${new Date(req.meeting_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            ${escapePeerHtml(formatIsoDateMonthDay(req.meeting_date))}
           </div>
           <div class="request-details">
-            <strong>${req.topic}</strong>
-            <span class="request-status status-${req.status}">${req.status}</span>
+            <strong>${escapePeerHtml(req.topic)}</strong>
+            <span class="request-status status-${escapePeerHtml(req.status)}">${escapePeerHtml(req.status)}</span>
           </div>
         </div>
       `).join('');
@@ -186,4 +339,12 @@ async function loadMyRequests() {
     console.log('Requests not loaded:', error.message);
     container.innerHTML = '<p class="text-muted">No pending requests</p>';
   }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    formatIsoDateMonthDay,
+    isPeerSessionAvailablePT,
+    pruneExpiredPeerReviewElements
+  };
 }

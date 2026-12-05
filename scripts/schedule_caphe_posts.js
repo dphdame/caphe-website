@@ -602,7 +602,7 @@ console.log('Wrote:', wmCapheJsonPath);
 
 // 3. Write docs/CAPHE_24_CASE_STUDY_SOCIAL_POSTS.md
 let md = `# CAPHE Social Posts: 22 Scheduled Case Studies (Mon/Wed 7:00 AM PST) + 2 Held Paid Family Leave Previews\n\n`;
-md += `- **Account:** \`CAPHE\` (\`linkedin.com/company/caphe\` & \`@caphegroup.org\` on Bluesky)\n`;
+md += `- **Account:** \`CAPHE\` (\`https://www.linkedin.com/company/california-association-of-public-health-economists/\` & \`@caphegroup.org\` on Bluesky)\n`;
 md += `- **Schedule Cadence:** Every **Monday and Wednesday at 7:00 AM PST**, starting **Monday, December 7, 2026** through **Wednesday, March 3, 2027** (22 scheduled posts, skipping Christmas week Dec 21 & 23 and New Year's week Dec 28 & 30).\n`;
 md += `- **Held Paid Family Leave Case Studies (PDF Previews Only):** Posts #23 (\`selection-into-treatment\`) and #24 (\`threat-maturation-solutions\`) are held off from scheduling and kept in unlisted \`noindex\` mode with PDF snapshots in \`outputs/\`.\n\n---\n\n`;
 

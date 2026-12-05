@@ -12,11 +12,11 @@
     gtag('config', 'G-E1LG1N11QE');
   </script>
   <title>Contact CAPHE - California Association of Public Health Economists</title>
-  <meta name="description" content="Get in touch with the California Association of Public Health Economists.">
+  <meta name="description" content="Contact CAPHE volunteers with questions on California public health case studies, county calculators, methods, workshops, or membership.">
   <link rel="canonical" href="https://www.caphegroup.org/contact">
   <!-- Open Graph -->
-  <meta property="og:title" content="Contact - CAPHE">
-  <meta property="og:description" content="Get in touch with the California Association of Public Health Economists.">
+  <meta property="og:title" content="Contact CAPHE - California Association of Public Health Economists">
+  <meta property="og:description" content="Contact CAPHE volunteers with questions on California public health case studies, county calculators, methods, workshops, or membership.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.caphegroup.org/contact">
   <meta property="og:site_name" content="CAPHE - California Association of Public Health Economists">
@@ -27,9 +27,9 @@
   <meta property="og:image:alt" content="CAPHE - California Association of Public Health Economists">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Contact - CAPHE">
-  <meta name="twitter:description" content="Get in touch with the California Association of Public Health Economists.">
-  <link rel="stylesheet" href="/src/frontend/css/style.css?v=12">
+  <meta name="twitter:title" content="Contact CAPHE - California Association of Public Health Economists">
+  <meta name="twitter:description" content="Contact CAPHE volunteers with questions on California public health case studies, county calculators, methods, workshops, or membership.">
+  <link rel="stylesheet" href="/src/frontend/css/style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
       "name": "California Association of Public Health Economists",
       "alternateName": "CAPHE",
       "url": "https://www.caphegroup.org",
-      "email": "research@caphegroup.org",
+      "email": "info@caphegroup.org",
       "foundingDate": "2024",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -56,9 +56,13 @@
         "@type": "ImageObject",
         "url": "https://www.caphegroup.org/assets/images/logo.png"
       },
+      "sameAs": [
+        "https://www.linkedin.com/company/california-association-of-public-health-economists/",
+        "https://bsky.app/profile/caphegroup.org"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "email": "research@caphegroup.org",
+        "email": "info@caphegroup.org",
         "contactType": "general inquiries"
       }
     },
@@ -85,6 +89,8 @@
 <!-- schema:org:end -->
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Top Bar -->
   <div class="nav-top-bar">
     <div class="container">
@@ -118,9 +124,8 @@
           <div class="nav-dropdown-menu">
             <a href="/case-studies">Case Studies</a>
             <a href="/resources#external-resources">External Resources</a>
-            <a href="/tools/lha-calculator">ROI Calculator</a>
+            <a href="/tools/lha-calculator">Spending and Mortality Calculator</a>
             <a href="/tools/access-explorer">Access Explorer</a>
-            
           </div>
         </div>
       </div>
@@ -130,13 +135,16 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <!-- Page Header -->
   <section class="page-header">
     <div class="container">
-      <div class="section-eyebrow">Contact</div>
-      <h1 class="page-title">Get in Touch</h1>
-      <p class="page-subtitle" style="white-space: nowrap;">
-        Have questions about CAPHE or want to get involved? We'd love to hear from you.
+      <h1 class="page-title">Contact CAPHE</h1>
+      <p class="page-subtitle">
+        Ask about our published California case studies, county calculators, methods, workshops, or membership. CAPHE volunteers reply within 3 business days.
+      </p>
+      <p class="contact-scope-note">
+        CAPHE is an independent volunteer association. CAPHE does not prepare custom analyses for agencies or enter into contracts or data agreements with public agencies.
       </p>
     </div>
   </section>
@@ -146,55 +154,80 @@
     <div class="container">
       <div class="contact-grid">
         <div class="contact-form-container">
-          <h2 style="margin-bottom: var(--space-lg);">Send Us a Message</h2>
-          <form id="contact-form">
+          <h2 style="margin-bottom: var(--space-lg);">Send a Message</h2>
+          <form id="contact-form" method="post" action="/api/contact">
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-group">
               <label class="form-label" for="name">Name</label>
-              <input type="text" id="name" name="name" class="form-input" required>
+              <input type="text" id="name" name="name" class="form-input" maxlength="120" autocomplete="name" required>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="email">Email</label>
-              <input type="email" id="email" name="email" class="form-input" required>
+              <label class="form-label" for="email">Work or Contact Email</label>
+              <input type="email" id="email" name="email" class="form-input" maxlength="254" autocomplete="email" required>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="organization">Organization (optional)</label>
-              <input type="text" id="organization" name="organization" class="form-input" placeholder="e.g., Alameda County Public Health">
+              <label class="form-label" for="organization">County, Agency, or Organization (optional)</label>
+              <input type="text" id="organization" name="organization" class="form-input" maxlength="200" autocomplete="organization" placeholder="e.g., Alameda County Public Health Department" aria-describedby="organization-hint">
+              <p id="organization-hint" class="form-hint">
+                Helps us route county questions to CAPHE volunteers outside your agency so public-employee volunteers do not scope questions for their own jurisdiction.
+              </p>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="subject">Subject</label>
+              <label class="form-label" for="subject">Topic</label>
               <select id="subject" name="subject" class="form-select" required>
                 <option value="">Select a topic...</option>
-                <option value="Membership Inquiry">Membership Inquiry</option>
-                <option value="Workshop Registration">Workshop Registration</option>
-                <option value="Speaking Invitation">Speaking Invitation</option>
-                <option value="Research Collaboration">Research Collaboration</option>
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Other">Other</option>
+                <option value="county-question">A county or coalition program or budget question</option>
+                <option value="speaking-workshop">Invite CAPHE to speak or host a workshop</option>
+                <option value="methods">A case study, calculator, or methods question</option>
+                <option value="membership">Membership inquiry</option>
+                <option value="research">Research or academic collaboration</option>
+                <option value="other">Something else</option>
               </select>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="message">Message</label>
-              <textarea id="message" name="message" class="form-textarea" required></textarea>
+              <textarea id="message" name="message" class="form-textarea" maxlength="5000" aria-describedby="message-guidance" required></textarea>
+              <p id="message-guidance" class="contact-guidance">
+                Do not send protected health information (PHI), individual case records, personnel matters, or confidential agency drafts. CAPHE cannot keep messages confidential.
+              </p>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
-              Send Message
-            </button>
+            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Send message</button>
 
-            <div id="form-status" class="mt-lg text-center hidden"></div>
+            <p class="contact-disclaimer">
+              CAPHE volunteers respond in their individual professional capacity. CAPHE does not speak for any member's employer, and replies are not official agency or regulatory guidance.
+            </p>
+
+            <div id="form-status" class="mt-lg text-center form-status-live" role="status" aria-live="polite"></div>
           </form>
         </div>
 
         <div class="contact-info">
           <div class="contact-card">
-            <h3>Other Ways to Reach Us</h3>
+            <h3>What CAPHE Can Help With</h3>
+            <ul class="membership-benefits" style="margin-bottom: var(--space-lg);">
+              <li>Questions about our published California case studies, open datasets, and county calculators</li>
+              <li>Methods workshops or guest briefings for health departments, coalitions, and academic groups</li>
+              <li>Community and Professional Membership questions</li>
+            </ul>
+            <p class="text-muted" style="font-size: var(--font-size-sm); line-height: 1.55;">
+              CAPHE cannot run custom analyses on agency files, sign contracts or data agreements, or review unpublished internal agency memos.
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Direct Contact</h3>
 
             <div class="contact-method">
-              <div class="contact-method-icon">📧</div>
+              <div class="contact-method-icon" aria-hidden="true">📧</div>
               <div class="contact-method-content">
                 <h4>Email</h4>
                 <a href="mailto:info@caphegroup.org">info@caphegroup.org</a>
@@ -202,43 +235,42 @@
             </div>
 
             <div class="contact-method">
-              <div class="contact-method-icon">💼</div>
+              <div class="contact-method-icon" aria-hidden="true">💼</div>
               <div class="contact-method-content">
                 <h4>LinkedIn</h4>
-                <a href="https://linkedin.com/company/caphe" target="_blank" rel="noopener">Follow us on LinkedIn</a>
+                <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" target="_blank" rel="noopener">Follow us on LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
               </div>
             </div>
 
             <hr style="border: none; border-top: 1px solid var(--color-border); margin: var(--space-lg) 0;">
 
             <h4 style="margin-bottom: var(--space-sm);">Response Time</h4>
-            <p class="text-muted" style="font-size: var(--font-size-sm);">
-              We typically respond within 2-3 business days. For urgent workshop
-              registration questions, please mention "URGENT" in your subject line.
+            <p class="text-muted" style="font-size: var(--font-size-sm); line-height: 1.55;">
+              CAPHE is staffed by volunteers and replies within 3 business days.
             </p>
           </div>
 
           <div class="contact-card">
-            <h3>Quick Links</h3>
+            <h3>Explore Published Work First</h3>
             <ul style="list-style: none; padding: 0; margin: 0;">
               <li style="margin-bottom: var(--space-sm);">
-                <a href="/membership" style="display: flex; align-items: center; gap: var(--space-sm);">
-                  → Join CAPHE
+                <a href="/case-studies" style="display: flex; align-items: center; gap: var(--space-sm);">
+                  → California Public Health Case Studies
+                </a>
+              </li>
+              <li style="margin-bottom: var(--space-sm);">
+                <a href="/tools/access-explorer" style="display: flex; align-items: center; gap: var(--space-sm);">
+                  → Medi-Cal Provider Access Explorer
                 </a>
               </li>
               <li style="margin-bottom: var(--space-sm);">
                 <a href="/programs" style="display: flex; align-items: center; gap: var(--space-sm);">
-                  → Upcoming Programs
-                </a>
-              </li>
-              <li style="margin-bottom: var(--space-sm);">
-                <a href="/case-studies" style="display: flex; align-items: center; gap: var(--space-sm);">
-                  → Case Studies
+                  → Webinars, Workshops &amp; Peer Review
                 </a>
               </li>
               <li>
-                <a href="/about" style="display: flex; align-items: center; gap: var(--space-sm);">
-                  → About CAPHE
+                <a href="/membership" style="display: flex; align-items: center; gap: var(--space-sm);">
+                  → Join CAPHE
                 </a>
               </li>
             </ul>
@@ -247,6 +279,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -272,9 +305,8 @@
           <h4>Resources</h4>
           <a href="/case-studies">Case Studies</a>
           <a href="/resources#external-resources">External Resources</a>
-            <a href="/tools/lha-calculator">ROI Calculator</a>
-            <a href="/tools/access-explorer">Access Explorer</a>
-          
+          <a href="/tools/lha-calculator">Spending and Mortality Calculator</a>
+          <a href="/tools/access-explorer">Access Explorer</a>
         </div>
         <div>
           <h4>Connect</h4>
@@ -290,13 +322,13 @@
           <a href="/terms" style="color: rgba(255,255,255,0.7);">Terms of Use</a>
         </p>
         <div class="footer-social">
-          <a href="https://linkedin.com/company/caphe" aria-label="LinkedIn">in</a>
+          <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" aria-label="LinkedIn">in</a>
           <a href="https://bsky.app/profile/caphegroup.org" aria-label="Bluesky">BS</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/src/frontend/js/main.js"></script>
+  <script src="/src/frontend/js/main.js?v=13"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
  * Marker-guarded + idempotent. Facts are drawn from the pages themselves and from
  * data/events.json — no fabricated prices (professional membership lists no price,
  * so its Offer omits a price rather than inventing one).
- * Run: node scripts/apply-org-schema.js
+ * Run: node scripts/apply-org-schema.js [--check]
  */
 const fs = require('fs');
 const path = require('path');
@@ -18,10 +18,14 @@ const ORG = {
   name: 'California Association of Public Health Economists',
   alternateName: 'CAPHE',
   url: BASE,
-  email: 'research@caphegroup.org',
+  email: 'info@caphegroup.org',
   foundingDate: '2024',
   areaServed: { '@type': 'AdministrativeArea', name: 'California' },
   logo: { '@type': 'ImageObject', url: `${BASE}/assets/images/logo.png` },
+  sameAs: [
+    'https://www.linkedin.com/company/california-association-of-public-health-economists/',
+    'https://bsky.app/profile/caphegroup.org',
+  ],
 };
 
 function breadcrumb(trail) {
@@ -85,7 +89,7 @@ const PAGES = {
     { '@type': 'Service', name: 'CAPHE Peer Review Sessions', serviceType: 'Academic peer review', provider: ORG, areaServed: { '@type': 'AdministrativeArea', name: 'California' } },
   ]),
   'contact.html': () => graph([
-    { ...ORG, contactPoint: { '@type': 'ContactPoint', email: 'research@caphegroup.org', contactType: 'general inquiries' } },
+    { ...ORG, contactPoint: { '@type': 'ContactPoint', email: 'info@caphegroup.org', contactType: 'general inquiries' } },
     breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
   ]),
   'resources.html': () => graph([
@@ -96,10 +100,9 @@ const PAGES = {
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Methods Lab', url: `${BASE}/case-studies` },
-          { '@type': 'ListItem', position: 2, name: 'ROI Calculator', url: `${BASE}/tools/lha-calculator` },
-          { '@type': 'ListItem', position: 3, name: 'Access Explorer', url: `${BASE}/tools/access-explorer` },
-          { '@type': 'ListItem', position: 4, name: 'Health Economics Data Sources', url: `${BASE}/resources/health-economics-data-sources` },
+          { '@type': 'ListItem', position: 1, name: 'Case Studies', url: `${BASE}/case-studies` },
+          { '@type': 'ListItem', position: 2, name: 'Access Explorer', url: `${BASE}/tools/access-explorer` },
+          { '@type': 'ListItem', position: 3, name: 'Health Economics Data Sources', url: `${BASE}/resources/health-economics-data-sources` },
         ],
       },
     },
@@ -110,19 +113,39 @@ const PAGES = {
   ]),
 };
 
-function inject(file, obj) {
-  const full = path.join(PUBLIC, file);
-  let html = fs.readFileSync(full, 'utf8');
+function renderWithSchema(html, obj) {
   const block = `<!-- schema:org:start -->\n<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>\n<!-- schema:org:end -->`;
   const re = /<!-- schema:org:start -->[\s\S]*?<!-- schema:org:end -->/;
-  if (re.test(html)) html = html.replace(re, block);
-  else {
-    const at = html.search(/<\/head>/i);
-    html = html.slice(0, at) + block + '\n' + html.slice(at);
-  }
-  fs.writeFileSync(full, html);
-  console.log(`  OK ${file}`);
+  if (re.test(html)) return html.replace(re, block);
+  const at = html.search(/<\/head>/i);
+  return html.slice(0, at) + block + '\n' + html.slice(at);
 }
 
-for (const [file, fn] of Object.entries(PAGES)) inject(file, fn());
-console.log(`Injected org schema into ${Object.keys(PAGES).length} pages.`);
+const checkOnly = process.argv.includes('--check');
+const drifted = [];
+
+for (const [file, fn] of Object.entries(PAGES)) {
+  const full = path.join(PUBLIC, file);
+  const current = fs.readFileSync(full, 'utf8');
+  const expected = renderWithSchema(current, fn());
+  if (checkOnly) {
+    if (current !== expected) {
+      drifted.push(file);
+    }
+  } else {
+    if (current !== expected) {
+      fs.writeFileSync(full, expected, 'utf8');
+    }
+    console.log(`  OK ${file}`);
+  }
+}
+
+if (checkOnly) {
+  if (drifted.length > 0) {
+    console.error(`Organization schema drift detected in: ${drifted.join(', ')}`);
+    process.exit(1);
+  }
+  console.log(`Verified org schema in ${Object.keys(PAGES).length} pages (0 drift).`);
+} else {
+  console.log(`Injected org schema into ${Object.keys(PAGES).length} pages.`);
+}

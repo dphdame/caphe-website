@@ -6,6 +6,25 @@ const { generateCountyReport, generateFilename } = require('./pdf-generator');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust single-hop reverse proxy (Heroku router) so req.ip reflects client IP
+app.set('trust proxy', 1);
+
+// Enforce 32 KB body limit on /api/contact before global parsers
+app.use(
+  '/api/contact',
+  express.json({ limit: '32kb' }),
+  express.urlencoded({ extended: false, limit: '32kb' }),
+  (err, req, res, next) => {
+    if (err && (err.type === 'entity.too.large' || err.status === 413)) {
+      return res.status(413).json({ error: 'Request payload exceeds the 32 KB maximum.' });
+    }
+    if (err && err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON request payload.' });
+    }
+    return next(err);
+  }
+);
+
 // Middleware to parse JSON and form data
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -1061,35 +1080,291 @@ app.post('/api/admin/reject', verifyAdmin, async (req, res) => {
   }
 });
 
-// Contact form endpoint
-app.post('/api/contact', async (req, res) => {
-  const { name, email, subject, message } = req.body;
+// =============================================
+// CONTACT FORM ENDPOINT & HARDENED HELPERS
+// =============================================
 
-  if (!name || !email || !subject || !message) {
-    return res.status(400).json({ error: 'All fields are required' });
-  }
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-  try {
-    await sendEmail({
-      to: 'info@caphegroup.org',
-      subject: `[CAPHE Website] ${subject}`,
-      html: `
-        <h3>New Contact Form Submission</h3>
-        <p><strong>From:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <hr>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
-      replyTo: email
-    });
-    res.json({ success: true, message: 'Message sent successfully' });
-  } catch (error) {
-    console.error('Email error:', error);
-    res.status(500).json({ error: 'Failed to send message', details: error.message });
-  }
+const CONTACT_TOPICS = Object.freeze({
+  'county-question': 'A county or coalition program or budget question',
+  'speaking-workshop': 'Invite CAPHE to speak or host a workshop',
+  'methods': 'A case study, calculator, or methods question',
+  'membership': 'Membership inquiry',
+  'research': 'Research or academic collaboration',
+  'other': 'Something else'
 });
+
+const LEGACY_TOPIC_ALIASES = Object.freeze({
+  'County / Coalition Policy or Briefing Question (CCLHO, CHEAC, LHJ)': 'county-question',
+  'A county or coalition program or budget question': 'county-question',
+  'Invite CAPHE to speak or host a workshop': 'speaking-workshop',
+  'Speaking Invitation': 'speaking-workshop',
+  'Workshop Registration': 'speaking-workshop',
+  'A case study, calculator, or methods question': 'methods',
+  'Membership Inquiry': 'membership',
+  'Membership inquiry': 'membership',
+  'Research Collaboration': 'research',
+  'Research or academic collaboration': 'research',
+  'General Inquiry': 'other',
+  'Other': 'other',
+  'Something else': 'other'
+});
+
+function resolveContactTopic(rawSubject) {
+  if (typeof rawSubject !== 'string') return null;
+  const trimmed = rawSubject.trim();
+  if (!trimmed) return null;
+  if (Object.prototype.hasOwnProperty.call(CONTACT_TOPICS, trimmed)) {
+    return { key: trimmed, label: CONTACT_TOPICS[trimmed] };
+  }
+  if (Object.prototype.hasOwnProperty.call(LEGACY_TOPIC_ALIASES, trimmed)) {
+    const mappedKey = LEGACY_TOPIC_ALIASES[trimmed];
+    if (Object.prototype.hasOwnProperty.call(CONTACT_TOPICS, mappedKey)) {
+      return { key: mappedKey, label: CONTACT_TOPICS[mappedKey] };
+    }
+  }
+  return null;
+}
+
+function normalizeClientIp(rawIp) {
+  if (typeof rawIp !== 'string') return 'unknown';
+  let ip = rawIp.trim();
+  if (!ip) return 'unknown';
+  if (ip.startsWith('::ffff:')) {
+    ip = ip.slice('::ffff:'.length);
+  }
+  return ip.toLowerCase();
+}
+
+function extractSingleHopClientIp(req) {
+  if (req && req.app && typeof req.app.get === 'function' && req.app.get('trust proxy') && typeof req.ip === 'string' && req.ip.trim()) {
+    return normalizeClientIp(req.ip);
+  }
+  const xff = req?.headers?.['x-forwarded-for'] || (typeof req?.get === 'function' ? req.get('X-Forwarded-For') : '');
+  if (typeof xff === 'string' && xff.trim()) {
+    const hops = xff.split(',').map(part => part.trim()).filter(Boolean);
+    if (hops.length > 0) {
+      return normalizeClientIp(hops[hops.length - 1]);
+    }
+  }
+  if (typeof req?.ip === 'string' && req.ip.trim()) {
+    return normalizeClientIp(req.ip);
+  }
+  const remote = req?.socket?.remoteAddress || req?.connection?.remoteAddress || '127.0.0.1';
+  return normalizeClientIp(remote);
+}
+
+function isPlainObject(val) {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
+  const proto = Object.getPrototypeOf(val);
+  return proto === Object.prototype || proto === null;
+}
+
+function isValidEmailAddress(email) {
+  if (typeof email !== 'string' || email.length === 0 || email.length > 254) return false;
+  if (/[\s\x00-\x1F\x7F]/.test(email)) return false;
+  const atIdx = email.indexOf('@');
+  if (atIdx <= 0 || atIdx !== email.lastIndexOf('@')) return false;
+  const local = email.slice(0, atIdx);
+  const domain = email.slice(atIdx + 1);
+  if (local.length > 64 || domain.length < 3) return false;
+  if (domain.startsWith('.') || domain.endsWith('.') || domain.includes('..')) return false;
+  const dotIdx = domain.lastIndexOf('.');
+  if (dotIdx <= 0 || dotIdx >= domain.length - 2) return false;
+  return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local) && /^[A-Za-z0-9.-]+$/.test(domain);
+}
+
+async function sendContactEmail(mail) {
+  if (!brevoEmailApi) {
+    return { accepted: false };
+  }
+  await sendEmail(mail);
+  return { accepted: true };
+}
+
+function createContactHandler(options = {}) {
+  const {
+    sendContactMail = sendContactEmail,
+    toEmail = process.env.CONTACT_EMAIL || 'info@caphegroup.org',
+    now = () => Date.now(),
+    rateLimitMax = Number(process.env.CONTACT_RATE_LIMIT_MAX) || 10,
+    rateLimitWindowMs = Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
+    maxTrackedIps = 2000
+  } = options;
+
+  const ipBuckets = new Map();
+
+  function checkRateLimit(ip, currentMs) {
+    for (const [key, entry] of ipBuckets.entries()) {
+      if (currentMs >= entry.resetAt) {
+        ipBuckets.delete(key);
+      }
+    }
+
+    let bucket = ipBuckets.get(ip);
+    if (!bucket) {
+      if (ipBuckets.size >= maxTrackedIps) {
+        const oldestKey = ipBuckets.keys().next().value;
+        if (oldestKey !== undefined) {
+          ipBuckets.delete(oldestKey);
+        }
+      }
+      bucket = { count: 0, resetAt: currentMs + rateLimitWindowMs };
+      ipBuckets.set(ip, bucket);
+    }
+
+    if (bucket.count >= rateLimitMax) {
+      const retryAfterSec = Math.max(1, Math.ceil((bucket.resetAt - currentMs) / 1000));
+      return { allowed: false, retryAfterSec };
+    }
+
+    bucket.count += 1;
+    return { allowed: true, retryAfterSec: 0 };
+  }
+
+  return async function contactHandler(req, res) {
+    if (req.method && req.method.toUpperCase() !== 'POST') {
+      res.set?.('Allow', 'POST');
+      return res.status(405).json({ error: 'Method not allowed.' });
+    }
+
+    const currentMs = now();
+    const clientIp = extractSingleHopClientIp(req);
+    const rate = checkRateLimit(clientIp, currentMs);
+    if (!rate.allowed) {
+      if (typeof res.set === 'function') {
+        res.set('Retry-After', String(rate.retryAfterSec));
+      } else if (typeof res.setHeader === 'function') {
+        res.setHeader('Retry-After', String(rate.retryAfterSec));
+      }
+      return res.status(429).json({
+        error: 'Too many messages were sent from this connection. Please wait 15 minutes or email info@caphegroup.org.'
+      });
+    }
+
+    const contentType = String(req?.headers?.['content-type'] || (typeof req?.get === 'function' ? req.get('Content-Type') : '') || '').toLowerCase();
+    if (contentType && !contentType.includes('application/json') && !contentType.includes('application/x-www-form-urlencoded')) {
+      return res.status(415).json({ error: 'Unsupported content type.' });
+    }
+
+    if (!isPlainObject(req.body)) {
+      return res.status(400).json({ error: 'Invalid request payload.' });
+    }
+
+    const rawName = req.body.name;
+    const rawEmail = req.body.email;
+    const rawOrg = req.body.organization === undefined || req.body.organization === null ? '' : req.body.organization;
+    const rawSubject = req.body.subject;
+    const rawMessage = req.body.message;
+    const rawWebsite = req.body.website === undefined || req.body.website === null ? '' : req.body.website;
+
+    if (
+      typeof rawName !== 'string' ||
+      typeof rawEmail !== 'string' ||
+      typeof rawOrg !== 'string' ||
+      typeof rawSubject !== 'string' ||
+      typeof rawMessage !== 'string' ||
+      typeof rawWebsite !== 'string'
+    ) {
+      return res.status(400).json({ error: 'All contact fields must be text strings.' });
+    }
+
+    if (rawWebsite.trim() !== '') {
+      return res.status(200).json({ success: true, message: 'Message sent successfully' });
+    }
+
+    if (/[\r\n]/.test(rawName) || /[\r\n]/.test(rawEmail) || /[\r\n]/.test(rawOrg) || /[\r\n]/.test(rawSubject)) {
+      return res.status(400).json({ error: 'Single-line fields must not contain line breaks.' });
+    }
+
+    const name = rawName.trim();
+    const email = rawEmail.trim();
+    const organization = rawOrg.trim();
+    const subjectInput = rawSubject.trim();
+    const message = rawMessage.trim();
+
+    if (!name) {
+      return res.status(400).json({ error: 'Enter your name.', field: 'name' });
+    }
+    if (name.length > 120) {
+      return res.status(400).json({ error: 'Name must be 120 characters or fewer.', field: 'name' });
+    }
+    if (!email || !isValidEmailAddress(email)) {
+      return res.status(400).json({ error: 'Enter a valid email address, such as name@county.gov.', field: 'email' });
+    }
+    if (organization.length > 200) {
+      return res.status(400).json({ error: 'County or organization must be 200 characters or fewer.', field: 'organization' });
+    }
+    const topic = resolveContactTopic(subjectInput);
+    if (!topic) {
+      return res.status(400).json({ error: 'Select a valid topic from the list.', field: 'subject' });
+    }
+    if (!message) {
+      return res.status(400).json({ error: 'Enter your message.', field: 'message' });
+    }
+    if (message.length > 5000) {
+      return res.status(400).json({ error: 'Messages can be up to 5,000 characters.', field: 'message' });
+    }
+
+    if (typeof sendContactMail !== 'function') {
+      return res.status(503).json({
+        error: 'Contact service is temporarily unavailable. Please email info@caphegroup.org.'
+      });
+    }
+
+    const escapedName = escapeHtml(name);
+    const escapedEmail = escapeHtml(email);
+    const escapedOrg = organization ? escapeHtml(organization) : 'Not provided';
+    const escapedTopic = escapeHtml(topic.label);
+    const escapedMessageHtml = message
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .split('\n')
+      .map(line => escapeHtml(line))
+      .join('<br>');
+
+    const html = [
+      '<h3>New Contact Form Submission</h3>',
+      `<p><strong>From:</strong> ${escapedName}</p>`,
+      `<p><strong>Email:</strong> ${escapedEmail}</p>`,
+      `<p><strong>Organization:</strong> ${escapedOrg}</p>`,
+      `<p><strong>Topic:</strong> ${escapedTopic}</p>`,
+      '<hr>',
+      '<p><strong>Message:</strong></p>',
+      `<p>${escapedMessageHtml}</p>`
+    ].join('\n');
+
+    try {
+      const delivery = await sendContactMail({
+        to: toEmail,
+        subject: `[CAPHE Website] ${topic.label}`,
+        html,
+        replyTo: email
+      });
+      if (delivery === false || (delivery && delivery.accepted === false)) {
+        return res.status(503).json({
+          error: 'Contact service is temporarily unavailable. Please email info@caphegroup.org.'
+        });
+      }
+      return res.status(200).json({ success: true, message: 'Message sent successfully' });
+    } catch (err) {
+      console.error('Contact email delivery error:', err?.message || 'unknown error');
+      return res.status(503).json({
+        error: 'Your message could not be sent right now. Please try again or email info@caphegroup.org.'
+      });
+    }
+  };
+}
+
+app.post('/api/contact', createContactHandler());
 
 // =============================================
 // ROI CALCULATOR API
@@ -2073,14 +2348,26 @@ app.get('*', (req, res) => {
   res.status(404).sendFile(path.join(__dirname, '../../public/404.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`CAPHE website running on port ${PORT}`);
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`CAPHE website running on port ${PORT}`);
 
-  // Run initial health check 10 seconds after startup
-  setTimeout(() => {
-    supabaseKeepAlive();
-  }, 10000);
+    // Run initial health check 10 seconds after startup
+    setTimeout(() => {
+      supabaseKeepAlive();
+    }, 10000);
 
-  // Then check every 4 hours (prevents Supabase free-tier auto-pause after 7 days)
-  setInterval(supabaseKeepAlive, 4 * 60 * 60 * 1000);
-});
+    // Then check every 4 hours (prevents Supabase free-tier auto-pause after 7 days)
+    setInterval(supabaseKeepAlive, 4 * 60 * 60 * 1000);
+  });
+}
+
+module.exports = {
+  app,
+  escapeHtml,
+  CONTACT_TOPICS,
+  resolveContactTopic,
+  extractSingleHopClientIp,
+  createContactHandler,
+  sendContactEmail
+};

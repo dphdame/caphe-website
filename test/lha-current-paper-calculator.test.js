@@ -169,3 +169,34 @@ test('methodology and calculator markup expose required ids and labels', () => {
     assert.ok(html.includes(result.toFixed(2)));
   }
 });
+
+const { PUBLIC, read } = require('./_helpers');
+const { join } = require('node:path');
+
+for (const file of ['index.html', 'methodology.html']) {
+  test('calculator ' + file + ' exposes a mobile menu with three bars and main.js', () => {
+    const html = read(join(PUBLIC, 'tools/lha-calculator', file));
+    const toggle = [...html.matchAll(/(<button\b[^>]*>)([\s\S]*?)<\/button>/gi)]
+      .find(([, tag]) => /\bclass=["'][^"']*\bnav-mobile-toggle\b/.test(tag));
+    assert.ok(toggle, 'missing mobile menu toggle');
+    assert.strictEqual((toggle[2].match(/<span\b/gi) || []).length, 3);
+    assert.match(toggle[1], /\baria-label=["']Toggle menu["']/i);
+    const controlled = toggle[1].match(/\baria-controls=["']([^"']+)["']/)?.[1];
+    const navLinks = (html.match(/<[\w-]+\b[^>]*\bclass=["'][^"']*\bnav-links\b[^"']*["'][^>]*>/gi) || [])[0];
+    assert.ok(controlled && navLinks, 'missing aria-controls or nav links');
+    assert.strictEqual(navLinks.match(/\bid=["']([^"']+)["']/)?.[1], controlled);
+    assert.ok(/<script\b(?=[^>]*\bdefer\b)[^>]*\bsrc=["']\/src\/frontend\/js\/main\.js\?v=13["']/i.test(html),
+      'missing deferred main.js?v=13');
+  });
+
+  test('calculator ' + file + ' links to methods inquiries and stays an unindexed preview', () => {
+    const html = read(join(PUBLIC, 'tools/lha-calculator', file));
+    assert.ok(/<a\b[^>]*\bhref=["']\/contact\?topic=methods["']/i.test(html), 'missing methods contact link');
+    const robots = (html.match(/<meta\b[^>]*>/gi) || [])
+      .find(tag => /\bname=["']robots["']/i.test(tag));
+    assert.ok(robots, 'missing robots meta');
+    const directives = robots.match(/\bcontent=["']([^"']+)["']/i)?.[1].split(/\s*,\s*/);
+    assert.ok(directives?.includes('noindex') && directives.includes('nofollow'));
+    assert.doesNotMatch(html, /\bLewbel\b|\breturn[\s-]+on[\s-]+investment\b/i);
+  });
+}

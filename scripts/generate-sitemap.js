@@ -28,6 +28,7 @@ const EXCLUDE_PATTERNS = [
   /^auth-callback\.html$/,
   /^reset-password\.html$/,
   /^login\.html$/,            // noindex (PRD Cluster F)
+  /^tools\/lha-calculator\//, // noindex working-paper preview calculator
   /^tools\/pfl-simulator\//,  // noindex staging tool
   /^case-studies\/(selection-into-treatment|threat-maturation-solutions)\//, // noindex held PFL case studies
   /^case-studies\/pho-packaging-prototype\.html$/, // noindex internal prototype
@@ -40,7 +41,6 @@ const PRIORITY_MAP = {
   'about.html': '0.9',
   'programs.html': '0.9',
   'case-studies/index.html': '0.9',
-  'tools/lha-calculator/index.html': '0.9',
   'resources.html': '0.8',
   'membership.html': '0.8',
   'recordings.html': '0.8',

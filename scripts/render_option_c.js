@@ -426,7 +426,7 @@ function renderModuleHtml(spec) {
         "url": "https://www.caphegroup.org/assets/images/logo.png"
       }
     },
-    "mainEntityOfPage": canonicalUrl,
+    ...(spec.unlisted ? {} : { "mainEntityOfPage": canonicalUrl }),
     "educationalLevel": "Professional",
     "isPartOf": {
       "@type": "CollectionPage",
@@ -1547,7 +1547,7 @@ ${JSON.stringify(faqLd, null, 2)}
           <div class="nav-dropdown-menu">
             <a href="/case-studies">Case Studies</a>
             <a href="/resources#external-resources">External Resources</a>
-            <a href="/tools/lha-calculator">ROI Calculator</a>
+            <a href="/tools/lha-calculator">Spending and Mortality Calculator</a>
             <a href="/tools/access-explorer">Access Explorer</a>
           </div>
         </div>
@@ -1728,7 +1728,7 @@ ${relatedLinksHtml}
           <h4>Resources</h4>
           <a href="/case-studies">Case Studies</a>
           <a href="/resources#external-resources">External Resources</a>
-          <a href="/tools/lha-calculator">ROI Calculator</a>
+          <a href="/tools/lha-calculator">Spending and Mortality Calculator</a>
           <a href="/tools/access-explorer">Access Explorer</a>
         </div>
         <div>
@@ -1747,7 +1747,7 @@ ${relatedLinksHtml}
       </div>
     </div>
   </footer>
-  <script src="/src/frontend/js/main.js"></script>
+  <script src="/src/frontend/js/main.js?v=13"></script>
 </body>
 </html>
 `;

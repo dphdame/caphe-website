@@ -438,6 +438,8 @@ function registerTests() {
     assert.ok((footerSocial.match(/<svg\b/gi) || []).length >= 2, 'Homepage footer should render LinkedIn and Bluesky SVG icons');
     const caseStudies = H.read(path.join(H.PUBLIC, 'case-studies/index.html'));
     assert.match(caseStudies, /URLSearchParams\(window\.location\.search\)\.get\(['"]topic['"]\)/, 'case-studies hub must honor ?topic= query filter');
+    assert.doesNotMatch(home, /hero-proof-strip|All 58 California counties mapped|open-access California briefs|\b22\b\s+(?:Policy\s+)?Case|(?:\d+)\s+briefs/i, 'Homepage must omit aggregate enumeration tallies');
+    assert.doesNotMatch(caseStudies, /Twenty-two open briefs/i, 'case-studies hub must omit hardcoded brief-count enumeration');
   });
   test('Peer Review has working landmark targets and versioned scripts', () => {
     const html = H.read(path.join(H.PUBLIC, 'peer-review.html'));

@@ -38,6 +38,12 @@ app.use((req, res, next) => {
   next();
 });
 
+// Prevent search engines from indexing API and auth endpoints
+app.use('/api', (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
 // Clean URL handling: redirect .html to extensionless, serve extensionless
 const fs = require('fs');
 const publicDir = path.join(__dirname, '../../public');

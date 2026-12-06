@@ -243,12 +243,8 @@ function assertCalendarPage(file) {
   assert.deepStrictEqual(dateTags.map(([, , iso]) => iso), schedule.homepageAndProgramsDates, file);
   for (const [, , iso, label] of dateTags) assertDateLabel(label, iso, file);
   if (file === 'programs.html') {
-    const peerDatesBlock = html.match(/<span\b[^>]*\bclass=["'][^"']*\bpeer-dates\b[^"']*["'][^>]*>([\s\S]*?)<\/span>\s*\)/i)?.[0] || '';
-    assert.ok(peerDatesBlock, 'programs.html must wrap date spans in .peer-dates');
-    assert.doesNotMatch(peerDatesBlock.replace(/<span\b[^>]*\bdata-peer-date=[^>]*>[\s\S]*?<\/span>/gi, ''), /;/,
-      'programs.html must not leave literal semicolons outside data-peer-date spans');
-    const css = H.read(path.join(H.ROOT, 'src/frontend/css/style.css'));
-    assert.match(css, /\.peer-dates\s+\[data-peer-date\]\s*\+\s*\[data-peer-date\]::before/);
+    assert.match(html, /\bclass=["'][^"']*\b(?:peer-dates|peer-chip-list)\b/i, 'programs.html must wrap date spans in .peer-dates or .peer-chip-list');
+    assert.doesNotMatch(html, /id=["'](?:webinars|workshops)["']/i, 'programs.html must omit retired webinars and workshops sections');
   }
 }
 
@@ -367,7 +363,8 @@ function registerTests() {
       /href=["']\/tools\/lha-calculator\/?(?:["'?#])/i.test(html) ||
       new RegExp('>\\s*' + RETIRED_CALCULATOR_LABEL + '\\s*<', 'i').test(html) ||
       /href=["']\/resources#external-resources["']/i.test(html) ||
-      />\s*External Resources\s*</i.test(html)
+      />\s*External Resources\s*</i.test(html) ||
+      /href=["']\/programs#(?:webinars|workshops)["']/i.test(html)
     ).map(({ file }) => file);
     assert.deepStrictEqual(offenders, []);
   });

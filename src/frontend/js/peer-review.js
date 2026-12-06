@@ -203,13 +203,14 @@ function showSignInRequiredMessage() {
   if (formContainer) {
     formContainer.innerHTML = `
       <div class="card" style="text-align: center; padding: var(--space-2xl);">
-        <h2 style="margin-bottom: var(--space-md);">Member Sign-In Required</h2>
-        <p class="text-muted" style="max-width: 440px; margin: 0 auto var(--space-lg);">
-          Monthly Peer Review presentation slots are open to CAPHE Professional Members on the last Wednesday of each month (12:00 – 1:00 PM PT). Sign in to request an upcoming slot or apply for Professional Membership.
+        <h2 style="margin-bottom: var(--space-md);">Request a Peer Review Slot or Submit a Policy Question</h2>
+        <p class="text-muted" style="max-width: 480px; margin: 0 auto var(--space-lg);">
+          Monthly Peer Review meets on the last Wednesday of each month (12:00 – 1:00 PM PT). Public health leaders can submit a county policy question directly, and Economist Members can sign in to request an analysis presentation slot.
         </p>
         <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
-          <a href="/login?redirect=/peer-review" class="btn btn-primary">Sign In to Request a Slot</a>
-          <a href="/membership/professional" class="btn btn-outline-dark">Apply for Professional Membership</a>
+          <a href="/contact?topic=county-question" class="btn btn-outline-dark">Submit a Policy Question</a>
+          <a href="/login?redirect=/peer-review" class="btn btn-primary">Economist Sign In</a>
+          <a href="/membership/professional" class="btn btn-outline-dark">Apply as Economist Member</a>
         </div>
       </div>
     `;
@@ -223,11 +224,14 @@ function showProfessionalOnlyMessage() {
     formContainer.innerHTML = `
       <div class="card" style="text-align: center; padding: var(--space-2xl);">
         <img src="/assets/images/icons/icon-present.png" alt="" style="width: 64px; height: 64px; margin-bottom: var(--space-lg); opacity: 0.5;">
-        <h2 style="margin-bottom: var(--space-md);">Professional Members Only</h2>
-        <p class="text-muted" style="max-width: 400px; margin: 0 auto var(--space-lg);">
-          Peer Review Sessions are available to Professional Members. Upgrade your membership to present your research and receive feedback from fellow health economists.
+        <h2 style="margin-bottom: var(--space-md);">Submit a Policy Question or Apply as an Economist Member</h2>
+        <p class="text-muted" style="max-width: 440px; margin: 0 auto var(--space-lg);">
+          Public health leaders can submit a 10-minute county policy or budget question directly. Analysis presentation slots are open to Economist Members.
         </p>
-        <a href="/membership/professional" class="btn btn-primary">Apply for Professional Membership</a>
+        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+          <a href="/contact?topic=county-question" class="btn btn-outline-dark">Submit a Policy Question</a>
+          <a href="/membership/professional" class="btn btn-primary">Apply as Economist Member</a>
+        </div>
       </div>
     `;
   }
@@ -236,12 +240,11 @@ function showProfessionalOnlyMessage() {
   if (infoContainer) {
     infoContainer.innerHTML = `
       <div class="card">
-        <h3>Professional Member Benefits</h3>
+        <h3>Peer Review Participation</h3>
         <ul style="list-style: disc; padding-left: var(--space-lg); margin-top: var(--space-md);">
-          <li>Present work-in-progress at monthly peer review sessions</li>
-          <li>Receive constructive feedback from fellow economists</li>
-          <li>Access to member-only webinar recordings</li>
-          <li>Priority registration for workshops</li>
+          <li>Public health leaders submit 10-minute county policy and budget questions</li>
+          <li>Economist Members present study designs and empirical models in progress</li>
+          <li>Collaborative feedback from practitioners and economists across California</li>
         </ul>
       </div>
     `;

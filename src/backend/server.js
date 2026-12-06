@@ -130,8 +130,8 @@ app.use((req, res, next) => {
 
   // Redirect /programs/subpage to /programs#subpage (sections, not separate pages)
   const programsSections = {
-    '/programs/webinars': '/programs#webinars',
-    '/programs/workshops': '/programs#workshops',
+    '/programs/webinars': '/past-events',
+    '/programs/workshops': '/programs',
     '/programs/working-groups': '/programs#working-groups',
     '/programs/peer-review': '/programs#peer-review'
   };

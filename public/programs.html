@@ -11,12 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-E1LG1N11QE');
   </script>
-  <title>Health Economics Programs and Webinars - CAPHE</title>
-  <meta name="description" content="Workshops, webinars, and working groups for public health economists in California.">
+  <title>Peer Review and Working Groups - CAPHE</title>
+  <meta name="description" content="Monthly peer review and collaborative working groups pairing California public health leaders with economists on policy questions and active studies.">
   <link rel="canonical" href="https://www.caphegroup.org/programs">
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
   <!-- Open Graph -->
-  <meta property="og:title" content="Health Economics Programs and Webinars - CAPHE">
-  <meta property="og:description" content="Workshops, webinars, and working groups for public health economists in California.">
+  <meta property="og:title" content="Peer Review and Working Groups - CAPHE">
+  <meta property="og:description" content="Monthly peer review and collaborative working groups pairing California public health leaders with economists on policy questions and active studies.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.caphegroup.org/programs">
   <meta property="og:site_name" content="CAPHE - California Association of Public Health Economists">
@@ -27,12 +28,391 @@
   <meta property="og:image:alt" content="CAPHE - California Association of Public Health Economists">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Health Economics Programs and Webinars - CAPHE">
-  <meta name="twitter:description" content="Workshops, webinars, and working groups for public health economists in California.">
-  <link rel="stylesheet" href="/src/frontend/css/style.css?v=13">
+  <meta property="twitter:title" content="Peer Review and Working Groups - CAPHE">
+  <meta property="twitter:description" content="Monthly peer review and collaborative working groups pairing California public health leaders with economists on policy questions and active studies.">
+  <link rel="stylesheet" href="/src/frontend/css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .prog-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      color: white;
+      padding: 3rem 0 2.75rem;
+      text-align: center;
+    }
+
+    .prog-header .section-eyebrow {
+      color: var(--color-accent);
+      font-size: 0.875rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .prog-header h1 {
+      color: white;
+      font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+      max-width: 780px;
+      margin: 0 auto 0.85rem;
+      line-height: 1.2;
+    }
+
+    .prog-header p {
+      color: rgba(255, 255, 255, 0.93);
+      font-size: 1.125rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    .prog-sec-header {
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    .prog-sec-title {
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--color-text);
+    }
+
+    .prog-sec-sub {
+      font-size: 1.0625rem;
+      color: var(--color-text-secondary);
+      max-width: 760px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Role Cards (Depth = 1) */
+    .role-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .role-card-teal {
+      border-top: 4px solid #0F766E;
+    }
+
+    .role-card-blue {
+      border-top: 4px solid var(--color-primary);
+    }
+
+    .role-badge {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .role-badge-teal {
+      color: #0F766E;
+    }
+
+    .role-badge-blue {
+      color: var(--color-primary);
+    }
+
+    .role-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--color-text);
+    }
+
+    .role-body {
+      font-size: 1.02rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+    }
+
+    .role-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.35rem 0;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .role-bullets li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: 0.96rem;
+      color: var(--color-text-secondary);
+      line-height: 1.45;
+    }
+
+    .role-bullets strong {
+      color: var(--color-text);
+    }
+
+    .role-footer {
+      padding-top: 0.25rem;
+    }
+
+    /* Room Ground Rules Panel (Depth = 1, 2 columns separated by hairline) */
+    .room-rules-panel {
+      margin-top: 1.5rem;
+      background: var(--color-bg-warm);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+    }
+
+    .room-rules-left {
+      padding: 1.65rem 1.85rem;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .room-rules-right {
+      padding: 1.65rem 1.85rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .hour-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hour-steps li {
+      font-size: 0.98rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 0.6rem;
+    }
+
+    .hour-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .hour-steps strong {
+      color: var(--color-text);
+    }
+
+    .dates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text);
+      margin-bottom: 0.95rem;
+    }
+
+    .date-dot-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .date-dot-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    .huddle-note {
+      font-size: 0.94rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--color-border-light);
+      margin: 0;
+    }
+
+    /* Working Groups Split Card (Depth = 1) */
+    .wg-split-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      overflow: hidden;
+    }
+
+    .wg-left {
+      padding: 1.85rem;
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wg-right {
+      padding: 1.85rem;
+      background: var(--color-bg-warm);
+    }
+
+    .wg-role-block {
+      margin-bottom: 1.15rem;
+    }
+
+    .wg-role-block h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--color-text);
+    }
+
+    .wg-role-block p {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .wg-topic-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .wg-topic-list li {
+      padding: 0.72rem 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--color-text-secondary);
+    }
+
+    .wg-topic-list strong {
+      display: block;
+      color: var(--color-text);
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .archive-strip {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+    }
+
+    .archive-strip a {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    /* Footer inline */
+    .footer-legal-inline {
+      margin-top: 0.4rem;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer .footer-legal-inline a {
+      display: inline;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-social a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Membership 3-door layout */
+    .mem-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .mem-door-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mem-door-card.role-card-teal {
+      border-top: 4px solid #0F766E;
+    }
+
+    .mem-door-card.role-card-blue {
+      border-top: 4px solid var(--color-primary);
+    }
+
+    .mem-door-neutral {
+      border-top: 4px solid #64748B;
+      background: var(--color-bg-warm);
+    }
+
+    @media (max-width: 960px) {
+      .room-rules-panel,
+      .wg-split-card,
+      .mem-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .room-rules-left,
+      .wg-left {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .prog-header {
+        padding: 2.25rem 0 2rem;
+      }
+      .role-card,
+      .room-rules-left,
+      .room-rules-right,
+      .wg-left,
+      .wg-right,
+      .mem-door-card {
+        padding: 1.45rem;
+      }
+      .footer-legal-inline {
+        justify-content: center;
+      }
+    }
+  </style>
 <!-- schema:org:start -->
 <script type="application/ld+json">
 {
@@ -84,6 +464,7 @@
 <!-- schema:org:end -->
 </head>
 <body>
+  
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Top Bar -->
@@ -95,7 +476,7 @@
     </div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation (Webinars & Workshops retired) -->
   <nav class="nav">
     <div class="nav-container">
       <a href="/" class="nav-logo">
@@ -105,17 +486,15 @@
       <div class="nav-links">
         <a href="/about" class="nav-link">About</a>
         <div class="nav-dropdown">
-          <a href="/programs" class="nav-link active">Programs ▾</a>
+          <a href="/programs" class="nav-link active">Programs &#9662;</a>
           <div class="nav-dropdown-menu">
-            <a href="/programs#webinars">Webinars</a>
-            <a href="/programs#workshops">Workshops</a>
-            <a href="/programs#working-groups">Working Groups</a>
             <a href="/programs#peer-review">Peer Review Sessions</a>
+            <a href="/programs#working-groups">Working Groups</a>
             <a href="/past-events">Past Events</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="/resources" class="nav-link">Resources ▾</a>
+          <a href="/resources" class="nav-link">Resources &#9662;</a>
           <div class="nav-dropdown-menu">
             <a href="/case-studies">Case Studies</a>
             <a href="/resources/health-economics-data-sources">Data Sources</a>
@@ -129,141 +508,146 @@
     </div>
   </nav>
 
+
   <main id="main-content">
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="container">
-      <div class="section-eyebrow">Programs</div>
-      <h1 class="page-title">Build Your Skills in Health Economics</h1>
-      <p class="page-subtitle">
-        From introductory webinars to hands-on workshops, our programs help public health
-        professionals develop practical skills in economic analysis.
-      </p>
-    </div>
-  </section>
-
-  <!-- Webinars Section -->
-  <section id="webinars" class="section-sm section-alt">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow">Virtual Learning</div>
-        <h2 class="section-title">Webinars</h2>
-        <p class="section-subtitle">
-          Free virtual presentations on health economics fundamentals for public health professionals.
+    <header class="prog-header">
+      <div class="container">
+        <div class="section-eyebrow">Programs</div>
+        <h1>Test Policy Questions and Studies Before Decisions Are Made</h1>
+        <p>
+          Public health leaders bring county policy questions and operational context; economists bring study design and public data. CAPHE focuses on monthly peer review and collaborative working groups.
         </p>
       </div>
+    </header>
 
-      <div id="programs-webinars" class="cards-grid cards-grid-3"></div>
-    </div>
-  </section>
-
-  <!-- Workshops Section -->
-  <section id="workshops" class="section-sm">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-eyebrow">Hands-On Training</div>
-        <h2 class="section-title">Workshops</h2>
-        <p class="section-subtitle">
-          Full-day intensive sessions with hands-on exercises. Limited to 25 participants
-          for personalized instruction.
-        </p>
-      </div>
-
-      <div class="cards-grid cards-grid-2" style="max-width: 800px; margin: 0 auto;">
-        <div class="card" style="text-align: center; padding: var(--space-xl);">
-          <img src="/assets/images/icons/icon-target.png" alt="" class="card-icon-img">
-          <h3 class="card-title">Get Notified</h3>
-          <p class="card-text">
-            We're planning our first workshop series. Sign up to be notified when registration opens.
+    <!-- Section 1: Monthly Peer Review -->
+    <section id="peer-review" class="section section-compact section-alt">
+      <div class="container container-content">
+        <div class="prog-sec-header">
+          <h2 class="prog-sec-title">Monthly Peer Review: Policy Questions and Active Studies</h2>
+          <p class="prog-sec-sub">
+            Held the last Wednesday of each month, 12:00&ndash;1:00 PM PT. Public health leaders can submit a policy question, and economists can present an analysis in progress.
           </p>
-          <a href="/contact" class="btn btn-primary mt-md">Notify Me →</a>
         </div>
-        <div class="card" style="text-align: center; padding: var(--space-xl);">
-          <img src="/assets/images/icons/icon-workshops.png" alt="" class="card-icon-img">
-          <h3 class="card-title">Host a Workshop</h3>
-          <p class="card-text">
-            Bring training to your county health department or institution. We partner on location-based workshops.
-          </p>
-          <a href="/contact" class="btn btn-primary mt-md">Inquire →</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Working Groups Section -->
-  <section id="working-groups" class="section-sm section-warm">
-    <div class="container">
-      <div class="featured-grid">
-        <div class="featured-content">
-          <div class="section-eyebrow">Members Only</div>
-          <h2 class="section-title">Working Groups</h2>
-          <p class="mb-lg">
-            Member-led groups that pursue research questions of shared interest and receive
-            feedback from the larger CAPHE community. Outputs are shared with the CAPHE community and public.
-          </p>
-          <ul style="list-style: none; padding: 0; margin-bottom: var(--space-xl);">
-            <li style="margin-bottom: var(--space-sm);">✓ <strong>Cost-Effectiveness Methods</strong> — Standardized approaches and R/Python packages</li>
-            <li style="margin-bottom: var(--space-sm);">✓ <strong>Causal Inference Applications</strong> — Policy evaluation with replicable code</li>
-            <li style="margin-bottom: var(--space-sm);">✓ <strong>California Policy Case Studies</strong> — Open-access comparisons across state and county programs</li>
-          </ul>
-          <a href="/membership" class="btn btn-outline-dark">Learn About Membership →</a>
-        </div>
-        <div>
-          <div class="card">
-            <h3 class="card-title">How It Works</h3>
-            <p class="card-text" style="margin-bottom: var(--space-md);">
-              Groups meet monthly to discuss progress, troubleshoot methods, and share resources.
-              Members propose new groups based on shared research interests.
-            </p>
-            <hr style="border: none; border-top: 1px solid var(--color-border); margin: var(--space-md) 0;">
-            <p class="text-muted" style="font-size: var(--font-size-sm);">
-              <strong>Format:</strong> Monthly working sessions + async collaboration<br>
-              <strong>Output:</strong> White papers, code libraries, and analytical tools
-            </p>
+        <div class="cards-grid cards-grid-2">
+          <!-- Role 1: PHOs & Agency Leaders -->
+          <div class="role-card role-card-teal">
+            <div>
+              <div class="role-badge role-badge-teal">For Health Officers, Deputies &amp; Agency Leads</div>
+              <h3 class="role-title">Submit a County Policy Question</h3>
+              <p class="role-body">
+                Share an upcoming budget decision, state Medi-Cal rule change, or program evaluation question in 10 minutes. No slides or statistical code are required.
+              </p>
+              <ul class="role-bullets">
+                <li><strong>Before committing staff time:</strong> Find out what existing public records can and cannot answer.</li>
+                <li><strong>Evaluate vendor or grant claims:</strong> Check whether a proposed metric or study design holds up.</li>
+                <li><strong>Confidential discussion:</strong> Candid input from economists across California.</li>
+              </ul>
+            </div>
+            <div class="role-footer">
+              <a href="/contact?topic=county-question" class="btn btn-outline-dark" style="width: 100%; text-align: center;"><span>Submit a Policy Question&nbsp;&rarr;</span></a>
+            </div>
+          </div>
+
+          <!-- Role 2: Economists & Analysts -->
+          <div class="role-card role-card-blue">
+            <div>
+              <div class="role-badge role-badge-blue">For Economists &amp; Quantitative Analysts</div>
+              <h3 class="role-title">Present an Analysis in Progress</h3>
+              <p class="role-body">
+                Share an early study design, cost model, or county evaluation before formal publication or presentation to leadership.
+              </p>
+              <ul class="role-bullets">
+                <li><strong>Methods review from peers:</strong> Fellow economists review comparison groups, data rules, and cost assumptions.</li>
+                <li><strong>Operational review from practice:</strong> Public health leaders note whether assumptions match clinic and budget operations.</li>
+                <li><strong>Flexible length:</strong> Request a 15-, 30-, or 45-minute presentation slot.</li>
+              </ul>
+            </div>
+            <div class="role-footer">
+              <a href="/peer-review" class="btn btn-primary" style="width: 100%; text-align: center;"><span>Request a Presentation Slot&nbsp;&rarr;</span></a>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Peer Review Sessions -->
-  <section id="peer-review" class="section-sm section-alt">
-    <div class="container">
-      <div class="featured-grid">
-        <div class="featured-content">
-          <div class="section-eyebrow">Members Only</div>
-          <h2 class="section-title">Peer Review Sessions</h2>
-          <p class="mb-lg">
-            Present your work-in-progress to fellow economists and get constructive feedback.
-            A supportive environment to refine your analysis before formal publication or
-            presentation to leadership.
+        <!-- Upcoming Dates & Session Scope -->
+        <div style="margin-top: 1.35rem; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem 1.65rem; display: flex; flex-direction: column; gap: 0.65rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap;">
+            <span class="panel-kicker" style="margin-bottom: 0;">Upcoming Last Wednesdays (12:00&ndash;1:00 PM PT)</span>
+            <div class="dates-row peer-chip-list" style="margin-bottom: 0;">
+              <span class="date-dot-item" data-peer-date="2027-01-27">Jan 27, 2027</span>
+              <span class="date-dot-item" data-peer-date="2027-02-24">Feb 24, 2027</span>
+              <span class="date-dot-item" data-peer-date="2027-03-31">Mar 31, 2027</span>
+              <span class="date-dot-item" data-peer-date="2027-04-28">Apr 28, 2027</span>
+            </div>
+          </div>
+          <p class="huddle-note" style="padding-top: 0.65rem;">
+            Sessions focused strictly on statistical code or formula checks are marked as <strong>Technical Methods Sessions</strong> on the schedule so agency leaders know whether a session applies to their work.
           </p>
-          <ul style="list-style: none; padding: 0; margin-bottom: var(--space-xl);">
-            <li style="margin-bottom: var(--space-sm);">✓ Request 15, 30, or 45 minutes for your presentation</li>
-            <li style="margin-bottom: var(--space-sm);">✓ Confidential, supportive environment</li>
-            <li style="margin-bottom: var(--space-sm);">✓ Last Wednesday of each month, 12:00 - 1:00 PM PT (Upcoming: <span class="peer-dates"><span data-peer-date="2027-01-27">Jan 27, 2027</span><span data-peer-date="2027-02-24">Feb 24, 2027</span><span data-peer-date="2027-03-31">Mar 31, 2027</span><span data-peer-date="2027-04-28">Apr 28, 2027</span></span>)</li>
-          </ul>
-          <a href="/peer-review" class="btn btn-outline-dark">Review Submission Guidelines →</a>
         </div>
-        <div>
-          <div class="card">
-            <h3 class="card-title">How It Works</h3>
-            <p class="card-text" style="margin-bottom: var(--space-md);">
-              Open to <a href="/membership/professional" style="color: var(--color-primary); text-decoration: underline;">Professional Members</a>. Request a presentation slot to receive structured feedback on study designs, empirical models, and policy evaluations.
-            </p>
-            <hr style="border: none; border-top: 1px solid var(--color-border); margin: var(--space-md) 0;">
-            <p class="text-muted" style="font-size: var(--font-size-sm);">
-              <strong>Format:</strong> 15-45 min presentation + discussion<br>
-              <strong>When:</strong> Last Wednesday of each month
-            </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Working Groups -->
+    <section id="working-groups" class="section section-compact">
+      <div class="container container-content">
+        <div class="prog-sec-header">
+          <h2 class="prog-sec-title">Working Groups Paired Around California Policy Questions</h2>
+          <p class="prog-sec-sub">
+            Small teams pairing public health practitioners with economists to build CAPHE&rsquo;s open case studies and county data tools.
+          </p>
+        </div>
+
+        <div class="wg-split-card">
+          <div class="wg-left">
+            <div>
+              <div class="panel-kicker" style="color: var(--color-primary);">Two Complementary Roles</div>
+              <div class="wg-role-block">
+                <h3>Public Health Practice Role</h3>
+                <p>Health Officers and program directors define the county question, flag staffing, contracting, and Medi-Cal rules, and review drafts so findings are directly usable.</p>
+              </div>
+              <div class="wg-role-block" style="margin-bottom: 1.5rem;">
+                <h3>Economics &amp; Data Role</h3>
+                <p>Economists and quantitative analysts assemble public California and federal records, run cost and comparison models, and document every assumption openly.</p>
+              </div>
+            </div>
+            <div>
+              <a href="/membership" class="btn btn-primary"><span>Join a Working Group&nbsp;&rarr;</span></a>
+            </div>
+          </div>
+
+          <div class="wg-right">
+            <div class="panel-kicker">Active Topic Teams</div>
+            <ul class="wg-topic-list">
+              <li>
+                <strong>Medi-Cal Access &amp; Provider Claims</strong>
+                Comparing active Medi-Cal billing against provider directories and tracking renewal losses across counties.
+              </li>
+              <li>
+                <strong>Community Health Worker Financing</strong>
+                Testing Medi-Cal visit fees against county care-team staffing costs and hospital-stay offsets.
+              </li>
+              <li>
+                <strong>County Public Health Budgets</strong>
+                Separating routine local public health spending from one-time pandemic relief grants.
+              </li>
+              <li>
+                <strong>Food Security &amp; Cost of Living</strong>
+                Measuring household food need after local housing costs across California regions.
+              </li>
+            </ul>
           </div>
         </div>
+
+        <div class="archive-strip">
+          <span>Looking for recordings from CAPHE&rsquo;s earlier 2026 talks?</span>
+          <a href="/past-events">View Past Event Archive &rarr;</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
-  <!-- Footer -->
+  
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -279,15 +663,15 @@
         </div>
         <div>
           <h4>Programs</h4>
-          <a href="/programs#workshops">Workshops</a>
-          <a href="/programs#webinars">Webinars</a>
+          <a href="/programs#peer-review">Peer Review Sessions</a>
           <a href="/programs#working-groups">Working Groups</a>
+          <a href="/past-events">Past Events</a>
         </div>
         <div>
           <h4>Resources</h4>
           <a href="/case-studies">Case Studies</a>
           <a href="/resources/health-economics-data-sources">Data Sources</a>
-            <a href="/tools/access-explorer">Access Explorer</a>
+          <a href="/tools/access-explorer">Access Explorer</a>
         </div>
         <div>
           <h4>Connect</h4>
@@ -297,25 +681,30 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 California Association of Public Health Economists. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.875rem;">
-          <a href="/privacy" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> ·
-          <a href="/terms" style="color: rgba(255,255,255,0.7);">Terms of Use</a>
-        </p>
+        <div>
+          <p>&copy; 2026 California Association of Public Health Economists. All rights reserved.</p>
+          <div class="footer-legal-inline">
+            <a href="/privacy">Privacy Policy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms">Terms of Use</a>
+          </div>
+        </div>
         <div class="footer-social">
-          <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" aria-label="LinkedIn">in</a>
-          <a href="https://bsky.app/profile/caphegroup.org" aria-label="Bluesky">BS</a>
+          <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" aria-label="CAPHE on LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </a>
+          <a href="https://bsky.app/profile/caphegroup.org" aria-label="CAPHE on Bluesky">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/src/frontend/js/events.js"></script>
-  <script src="/src/frontend/js/main.js?v=13"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      CAPHEEvents.renderEventList('programs-webinars', 'upcoming', 'Webinar', 'compact', null, 'No upcoming webinars scheduled. <a href="/past-events" class="card-link">View past webinars →</a>');
-    });
-  </script>
+  <script src="/src/frontend/js/main.js?v=14"></script>
 </body>
 </html>

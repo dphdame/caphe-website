@@ -1535,10 +1535,8 @@ ${JSON.stringify(faqLd, null, 2)}
         <div class="nav-dropdown">
           <a href="/programs" class="nav-link">Programs &#9662;</a>
           <div class="nav-dropdown-menu">
-            <a href="/programs#webinars">Webinars</a>
-            <a href="/programs#workshops">Workshops</a>
-            <a href="/programs#working-groups">Working Groups</a>
             <a href="/programs#peer-review">Peer Review Sessions</a>
+            <a href="/programs#working-groups">Working Groups</a>
             <a href="/past-events">Past Events</a>
           </div>
         </div>
@@ -1719,9 +1717,9 @@ ${relatedLinksHtml}
         </div>
         <div>
           <h4>Programs</h4>
-          <a href="/programs#workshops">Workshops</a>
-          <a href="/programs#webinars">Webinars</a>
+          <a href="/programs#peer-review">Peer Review Sessions</a>
           <a href="/programs#working-groups">Working Groups</a>
+          <a href="/past-events">Past Events</a>
         </div>
         <div>
           <h4>Resources</h4>

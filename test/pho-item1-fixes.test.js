@@ -410,7 +410,7 @@ function registerTests() {
   test('sitemap exclusions explicitly cover the methodology note', assertSitemapExclusion);
 
   test('schedule manifest records the approved last-Wednesday dates and time', () => {
-    const confirmed = ['2026-12-30', '2027-01-27', '2027-02-24', '2027-03-31', '2027-04-28'];
+    const confirmed = ['2027-01-27', '2027-02-24', '2027-03-31', '2027-04-28', '2027-05-26'];
     assert.deepStrictEqual(schedule, {
       pattern: 'last_wednesday', time: '12:00 PM - 1:00 PM PT', cutoffHourPT: 13,
       homepageAndProgramsDates: confirmed.slice(0, 4), bookingSelectDates: confirmed,
@@ -426,6 +426,19 @@ function registerTests() {
   for (const file of ['index.html', 'programs.html', 'peer-review.html']) {
     test(file + ' uses the confirmed Peer Review schedule', () => assertCalendarPage(file));
   }
+  test('Homepage includes 58-county SVG map preview, clickable Case Study topic links, and SVG social icons', () => {
+    const home = H.read(path.join(H.PUBLIC, 'index.html'));
+    const countyPaths = home.match(/<path\b[^>]*\bdata-county=["'][^"']+["'][^>]*\/>/g) || [];
+    assert.strictEqual(countyPaths.length, 58, 'Homepage map preview must render all 58 California counties');
+    for (const topic of ['medi-cal', 'budget', 'food', 'chw']) {
+      assert.match(home, new RegExp('href=["\']/case-studies\\?topic=' + topic + '["\']'), 'missing Homepage topic link for ' + topic);
+    }
+    const footerSocial = home.match(/<div\b[^>]*\bclass=["'][^"']*\bfooter-social\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
+    assert.doesNotMatch(footerSocial, />\s*BS\s*</, 'Homepage footer must use SVG icon rather than literal BS text');
+    assert.ok((footerSocial.match(/<svg\b/gi) || []).length >= 2, 'Homepage footer should render LinkedIn and Bluesky SVG icons');
+    const caseStudies = H.read(path.join(H.PUBLIC, 'case-studies/index.html'));
+    assert.match(caseStudies, /URLSearchParams\(window\.location\.search\)\.get\(['"]topic['"]\)/, 'case-studies hub must honor ?topic= query filter');
+  });
   test('Peer Review has working landmark targets and versioned scripts', () => {
     const html = H.read(path.join(H.PUBLIC, 'peer-review.html'));
     assertLandmarks(html);
@@ -469,9 +482,9 @@ function registerTests() {
     const initialOptions = [first, second].map(select => [...select.options]);
     const initialChips = [...chips];
     for (const [instant, expired] of [
-      ['2026-12-04T20:00:00Z', 0], ['2026-12-30T12:30:00-08:00', 0],
-      ['2026-12-30T13:30:00-08:00', 1], ['2027-03-31T19:30:00Z', 3],
-      ['2027-03-31T20:30:00Z', 4], ['2027-06-01T20:00:00Z', 5],
+      ['2026-12-04T20:00:00Z', 0], ['2027-01-27T12:30:00-08:00', 0],
+      ['2027-01-27T13:30:00-08:00', 1], ['2027-04-28T19:30:00Z', 3],
+      ['2027-04-28T20:30:00Z', 4], ['2027-07-01T20:00:00Z', 5],
     ]) {
       pruneExpiredPeerReviewElements(root, new Date(instant));
       assert.deepStrictEqual(chips, initialChips.slice(expired), instant);

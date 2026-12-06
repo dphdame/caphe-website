@@ -659,6 +659,20 @@
       document.querySelector('[data-topic="all"]').classList.add('active');
       applyFilters();
     }
+
+    // Activate initial topic filter when arriving via ?topic=<medi-cal|chw|food|budget>
+    (function initTopicFromUrl() {
+      if (typeof window === 'undefined' || !window.location || !window.location.search) return;
+      const requested = new URLSearchParams(window.location.search).get('topic');
+      if (!requested) return;
+      const targetBtn = document.querySelector(`.topic-btn[data-topic="${CSS.escape(requested)}"]`);
+      if (targetBtn) {
+        topicBtns.forEach(b => b.classList.remove('active'));
+        targetBtn.classList.add('active');
+        activeTopic = requested;
+        applyFilters();
+      }
+    })();
   </script>
 </body>
 </html>

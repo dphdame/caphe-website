@@ -12,11 +12,12 @@
     gtag('config', 'G-E1LG1N11QE');
   </script>
   <title>CAPHE - California Association of Public Health Economists</title>
-  <meta name="description" content="CAPHE connects economists and analysts across California to share methods for economic evaluation, program costs, and health policy analysis.">
+  <meta name="description" content="Open 58-county Medi-Cal provider data, 22 California policy briefs, and monthly peer review on health care access, care workers, food costs, and budgets.">
   <link rel="canonical" href="https://www.caphegroup.org/">
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
   <!-- Open Graph -->
   <meta property="og:title" content="CAPHE - California Association of Public Health Economists">
-  <meta property="og:description" content="CAPHE connects economists and analysts across California to share methods for economic evaluation, program costs, and health policy analysis.">
+  <meta property="og:description" content="Open 58-county Medi-Cal provider data, 22 California policy briefs, and monthly peer review on health care access, care workers, food costs, and budgets.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.caphegroup.org/">
   <meta property="og:site_name" content="CAPHE - California Association of Public Health Economists">
@@ -27,12 +28,536 @@
   <meta property="og:image:alt" content="CAPHE - California Association of Public Health Economists">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CAPHE - California Association of Public Health Economists">
-  <meta name="twitter:description" content="CAPHE connects economists and analysts across California to share methods for economic evaluation, program costs, and health policy analysis.">
-  <link rel="stylesheet" href="/src/frontend/css/style.css?v=13">
+  <meta property="twitter:title" content="CAPHE - California Association of Public Health Economists">
+  <meta name="twitter:description" content="Open 58-county Medi-Cal provider data, 22 California policy briefs, and monthly peer review on health care access, care workers, food costs, and budgets.">
+  <link rel="stylesheet" href="/src/frontend/css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Homepage Clarity & Anti-Bloat Refinements */
+    .hero-home {
+      padding: 3.25rem 0 2.75rem;
+    }
+
+    .hero-home .hero-eyebrow {
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-home .hero-title {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      max-width: 780px;
+      margin: 0 auto 0.9rem;
+      line-height: 1.18;
+    }
+
+    .hero-home .hero-subtitle {
+      font-size: 1.15rem;
+      max-width: 680px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.94);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.875rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .hero-btn-primary {
+      background: var(--color-accent);
+      color: #141414 !important;
+      border-color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .hero-btn-primary:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent-light);
+      color: #141414 !important;
+      text-decoration: none;
+    }
+
+    .hero-btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #FFFFFF;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    .hero-proof-strip {
+      margin: 1.75rem auto 0;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      max-width: 760px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-proof-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* Section Headings: Clear Sentence Claims */
+    .home-section-header {
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    .home-section-title {
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      color: var(--color-text);
+    }
+
+    .home-section-subtitle {
+      font-size: 1.0625rem;
+      color: var(--color-text-secondary);
+      max-width: 780px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Section 1: Split Showcase Card (Depth = 1, zero nested cards) */
+    .card.explorer-split-card,
+    .explorer-split-card {
+      padding: 0;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .explorer-copy-pane {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--color-border-light);
+    }
+
+    .explorer-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+
+    .explorer-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--color-text);
+    }
+
+    .explorer-lead {
+      font-size: 1.03rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+
+    .county-snapshot-list {
+      list-style: none;
+      margin: 0 0 1.35rem 0;
+      padding: 0;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .county-snapshot-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--color-text-secondary);
+    }
+
+    .county-snapshot-list strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    .explorer-visual-pane {
+      background: #F8FAFC;
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .explorer-visual-pane:hover {
+      background: #F1F5F9;
+      text-decoration: none;
+    }
+
+    .visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .visual-headline-stat {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.1;
+    }
+
+    .visual-headline-label {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    .visual-body-grid {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .ca-mini-map-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ca-mini-map-wrap svg {
+      width: 100%;
+      max-width: 162px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.08));
+    }
+
+    .mini-legend {
+      width: 100%;
+      margin-top: 0.55rem;
+    }
+
+    .mini-legend-bar {
+      height: 7px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #c6dbef 0%, #6baed6 40%, #08519c 75%, #08306b 100%);
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-legend-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    /* Sorted Horizontal Specialty Bars (No Pie/Donut Charts) */
+    .spec-bars-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.6rem;
+    }
+
+    .spec-bar-row {
+      margin-bottom: 0.55rem;
+    }
+
+    .spec-bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-bar-name {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .spec-bar-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .spec-bar-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .spec-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .visual-source-note {
+      margin-top: 1rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #E2E8F0;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Section 2: Clickable Topic Directory Rows & Peer Review */
+    .home-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .home-card-warm {
+      background: var(--color-bg-warm);
+    }
+
+    .topic-link-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--color-border);
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    .topic-row-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.68rem 0.25rem;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-decoration: none;
+      transition: color 0.15s, padding-left 0.15s;
+    }
+
+    .topic-row-link:hover {
+      color: var(--color-primary);
+      padding-left: 0.5rem;
+      text-decoration: none;
+    }
+
+    .topic-row-count {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      white-space: nowrap;
+      margin-left: 0.75rem;
+    }
+
+    .peer-schedule-block {
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.85rem 0;
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    .peer-schedule-label {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .peer-dates-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-secondary);
+    }
+
+    .peer-date-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .peer-date-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    /* Section 3: Membership Clarity & Non-Wrapping Mobile Buttons */
+    .member-role-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kicker-teal {
+      color: #0F766E;
+    }
+
+    .kicker-blue {
+      color: var(--color-primary);
+    }
+
+    .card-footer-divider {
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .nowrap-tail {
+      white-space: nowrap;
+    }
+
+    .about-governance-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+    }
+
+    .about-governance-strip a {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    /* Footer Inline Legal Links & Crisp Social SVG Icons */
+    .footer-legal-inline {
+      margin-top: 0.4rem;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer .footer-legal-inline a {
+      display: inline;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer .footer-legal-inline a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-social a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .explorer-split-card {
+        grid-template-columns: 1fr;
+      }
+      .explorer-copy-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border-light);
+        padding: 1.5rem;
+      }
+      .explorer-visual-pane {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-home {
+        padding: 2.35rem 0 2rem;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .hero-proof-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        text-align: left;
+      }
+      .visual-body-grid {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+      }
+      .ca-mini-map-wrap svg {
+        max-width: 180px;
+      }
+      .footer-legal-inline {
+        justify-content: center;
+      }
+      .home-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
   <!-- Organization Schema -->
   <script type="application/ld+json">
   {
@@ -116,7 +641,7 @@
       <div class="nav-links">
         <a href="/about" class="nav-link">About</a>
         <div class="nav-dropdown">
-          <a href="/programs" class="nav-link">Programs ▾</a>
+          <a href="/programs" class="nav-link">Programs &#9662;</a>
           <div class="nav-dropdown-menu">
             <a href="/programs#webinars">Webinars</a>
             <a href="/programs#workshops">Workshops</a>
@@ -126,7 +651,7 @@
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="/resources" class="nav-link">Resources ▾</a>
+          <a href="/resources" class="nav-link">Resources &#9662;</a>
           <div class="nav-dropdown-menu">
             <a href="/case-studies">Case Studies</a>
             <a href="/resources/health-economics-data-sources">Data Sources</a>
@@ -141,155 +666,325 @@
   </nav>
 
   <main id="main-content">
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content hero-content-centered">
-        <div class="hero-eyebrow">California Association of Public Health Economists</div>
-        <h1 class="hero-title">Health Economics for California Public Health</h1>
-        <p class="hero-subtitle">
-          Better public health decisions draw on many kinds of evidence. CAPHE brings economists and public health colleagues together to develop methods, share tools, and learn from work across California.
-        </p>
-        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; margin-top: var(--space-lg);">
-          <a href="#interactive-models" class="btn btn-accent btn-large">Explore County Access Tool →</a>
-          <a href="#membership" class="btn btn-outline-light btn-large">Join the CAPHE Community →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-      <!-- Section 1: Interactive County Tool -->
-  <section class="section section-compact section-alt" id="interactive-models">
-    <div class="container container-content">
-      <div class="section-header section-header-left">
-        <h2 class="section-title">Interactive County Tool</h2>
-        <p class="section-subtitle">
-          Open empirical data mapping Medi-Cal provider participation and local operating costs across all 58 California counties.
-        </p>
-      </div>
-
-      <div class="cards-grid">
-        <!-- Medi-Cal Provider Access Explorer -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
-              Medi-Cal Provider Access Explorer
-            </h3>
-            <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-lg); line-height: 1.6;">
-              Maps provider billing participation rates and local practice operating costs by county and specialty across California, tracking changes from 2019 baseline levels.
-            </p>
+    <!-- Hero Section -->
+    <section class="hero hero-home">
+      <div class="container">
+        <div class="hero-content hero-content-centered">
+          <div class="hero-eyebrow">California Association of Public Health Economists</div>
+          <h1 class="hero-title">Health Economics for California Public Health</h1>
+          <p class="hero-subtitle">
+            Open county data, plain-language policy briefs, and monthly peer review on Medi-Cal provider access, Community Health Workers, food costs, and local public health budgets.
+          </p>
+          <div class="hero-actions">
+            <a href="/tools/access-explorer" class="btn btn-large hero-btn-primary"><span>Explore Medi-Cal County Map&nbsp;&rarr;</span></a>
+            <a href="/case-studies" class="btn btn-large hero-btn-secondary"><span>Browse 22 Policy Case Studies&nbsp;&rarr;</span></a>
           </div>
-          <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-light);">
-            <a href="/tools/access-explorer" class="card-link font-semibold" style="color: var(--color-primary); font-weight: 700;">Open Access Explorer →</a>
+          <div class="hero-proof-strip" aria-label="CAPHE coverage summary">
+            <span class="hero-proof-item"><span class="hero-proof-dot"></span>All 58 California counties mapped</span>
+            <span class="hero-proof-item"><span class="hero-proof-dot"></span>22 open-access California briefs</span>
+            <span class="hero-proof-item"><span class="hero-proof-dot"></span>Economists across county, state &amp; university health</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Section 2: Case Studies & Peer Review -->
-  <section class="section section-compact" id="methods-and-community">
-    <div class="container container-content">
-      <div class="section-header section-header-left">
-        <h2 class="section-title">Case Studies &amp; Peer Review</h2>
-        <p class="section-subtitle">
-          Applied health economics case studies on resource allocation, program tradeoffs, and impact evaluation for California public health practitioners.
-        </p>
-      </div>
+    <!-- Section 1: Medi-Cal Provider Access Explorer (With Real 58-County Preview) -->
+    <section class="section section-compact section-alt" id="interactive-models">
+      <div class="container container-content">
+        <div class="home-section-header">
+          <h2 class="home-section-title">See Where Medi-Cal Provider Participation Lags Local Costs</h2>
+          <p class="home-section-subtitle">
+            Compare active Medi-Cal billing against licensed provider directories and local clinic wages and rent across all 58 California counties.
+          </p>
+        </div>
 
-      <div class="cards-grid cards-grid-2">
-        <!-- Case Studies Card -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; background: var(--color-bg-warm);">
-          <div>
-            <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
-              California Policy Case Studies
-            </h3>
-            <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
-              Open-access case studies comparing how standard agency metrics and adjusted economic models change funding, eligibility, and evaluation decisions across California public health.
-            </p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); margin-bottom: var(--space-md); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
-              <div style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Medi-Cal &amp; Provider Claims</div>
-              <div style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Community Health Workers</div>
-              <div style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Food Security &amp; Cost of Living</div>
-              <div style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">County Public Health Budgets</div>
+        <div class="card explorer-split-card">
+          <div class="explorer-copy-pane">
+            <div>
+              <div class="explorer-kicker">Open County Data Tool &middot; 2018&ndash;2024 Claims</div>
+              <h3 class="explorer-title">Medi-Cal Provider Access Explorer</h3>
+              <p class="explorer-lead">
+                Medi-Cal pays a flat statewide base rate whether a clinic operates in high-rent coastal cities or rural counties. Look up any county or hospital market area to see how many listed providers actively treat Medi-Cal patients across six specialties.
+              </p>
+              <ul class="county-snapshot-list">
+                <li><strong>Alameda County:</strong> $100 in Medi-Cal payments buys about <strong>$62</strong> locally (44.2% active overall; 27.3% in Behavioral Health).</li>
+                <li><strong>Fresno County:</strong> <strong>40.0%</strong> active in Primary Care (245 of 612 listed) and <strong>23.0%</strong> in Behavioral Health.</li>
+                <li><strong>Imperial County:</strong> <strong>28.6%</strong> active in Primary Care and <strong>12.3%</strong> in Behavioral Health.</li>
+              </ul>
+            </div>
+            <div>
+              <a href="/tools/access-explorer" class="btn btn-primary" style="font-weight: 700;"><span>Open Access Explorer&nbsp;&rarr;</span></a>
             </div>
           </div>
-          <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-light);">
-            <a href="/case-studies" class="card-link font-semibold" style="color: var(--color-primary); font-weight: 700;">Explore Case Studies →</a>
-          </div>
+
+          <a href="/tools/access-explorer" class="explorer-visual-pane" aria-label="Open the 58-county Medi-Cal Provider Access Explorer">
+            <div>
+              <div class="visual-header">
+                <div>
+                  <span class="visual-headline-stat">37.4%</span>
+                  <span class="visual-headline-label">of licensed CA providers actively bill Medi-Cal</span>
+                </div>
+              </div>
+
+              <div class="visual-body-grid">
+                <div class="ca-mini-map-wrap">
+                  <svg role="img" aria-label="Map of California's 58 counties shaded by active Medi-Cal provider participation rate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 947">
+                    <title>California 58-County Medi-Cal Participation Map</title>
+                    <g id="ca-counties">
+<path d="M 151.41 413.87 210.75 423.06 216.93 456.58 216.85 456.52 180.99 458.66 180.93 458.64 180.71 458.41 180.41 458.55 180.46 458.06 151.41 413.87 Z" data-county="Alameda" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 327.76 335.86 340.82 312.9 365.66 334.75 361.63 373.23 361.62 373.25 331.83 362.68 327.72 361.33 327.74 343.62 327.76 335.86 Z" data-county="Alpine" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 253.2 355.27 253.2 354.8 327.76 335.86 327.74 343.62 327.73 355.08 325.56 355.66 323.55 356.46 317.33 355.94 306.99 359.26 300.34 358.64 255.4 383 253.01 375.52 253.2 355.27 Z" data-county="Amador" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 188.3 274.59 186.06 274.51 187.71 266.66 187.67 266.46 176.52 225.24 176.31 224.85 223.73 190.75 250.59 246.32 208.01 275.75 207.94 275.71 188.3 274.59 Z" data-county="Butte" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 261.26 398.46 259.7 396.7 255.4 383 300.34 358.64 306.99 359.26 317.33 355.94 323.55 356.46 325.56 355.66 327.73 355.08 327.72 361.33 331.83 362.68 281.99 422.48 281.79 422.3 261.26 398.46 Z" data-county="Calaveras" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 187.63 266.58 187.71 266.66 186.06 274.51 186.08 274.53 190.95 312.4 151.79 311.57 118.61 264.97 123.59 265.08 187.63 266.58 Z" data-county="Colusa" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 209.06 406.24 210.75 423.06 151.41 413.87 209.06 406.24 Z" data-county="Contra Costa" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 71.79 2.86 58.75 63.9 52.01 63.74 28.83 54.46 20.23 1 71.79 2.86 Z" data-county="Del Norte" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 333.2 299.54 340.82 312.9 327.76 335.86 253.2 354.8 252.89 353.87 244.65 334.44 244.59 334.41 274.64 305.26 333.2 299.54 Z" data-county="El Dorado" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 389.91 467.91 402.2 455.36 410.64 446.73 430.31 458.63 430.38 458.88 464.33 529.7 464.37 529.76 414.69 530.77 368.14 555.75 362.58 561.04 307.94 614.25 281.12 594.12 282.94 584.65 278.56 579.86 278.75 578.24 278.86 578.22 261.31 532.37 259.98 530.97 289.27 501.91 290.28 500.92 290.64 501.38 289.97 502.6 292.48 504.27 294.85 508.26 297.49 514.23 296.99 519.04 303.82 526.83 347.48 520.56 389.91 467.91 Z" data-county="Fresno" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 108.13 223.3 110.12 223.33 142.58 224.16 150.55 224.41 176.45 225.15 176.52 225.24 187.67 266.46 187.63 266.58 123.59 265.08 122.16 265.04 111.48 245.12 111.64 242.07 108.13 223.3 Z" data-county="Glenn" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 64.25 151.92 63.31 176.78 63.32 177.53 62.38 201.44 49.96 200.98 45.4 200.76 25.81 200.04 1 173.12 28.83 54.46 52.01 63.74 61.22 63.97 76.95 84.67 77 84.69 64.25 151.92 Z" data-county="Humboldt" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 781.11 847.61 777.3 918.9 661.26 934.46 659.72 854.32 661.84 854.22 781.11 847.61 Z" data-county="Imperial" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 464.68 530.01 464.33 529.7 430.38 458.88 430.34 458.72 504.9 457.2 685.24 615.97 524.85 622.84 494.53 624.35 464.68 530.01 Z" data-county="Inyo" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 317.68 626.02 323.91 626.07 370.76 625.91 494.53 624.35 524.85 622.84 527.35 719.83 518.61 719.95 424.6 723.75 425.06 724.86 417.25 724.95 417.22 722.8 395.36 722.81 382.33 714.25 376.54 714.29 376.44 696.81 317.67 643.42 317.7 634.17 317.68 626.02 Z" data-county="Kern" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 370.76 625.91 323.91 626.07 316.08 626.01 315.75 623.52 315.55 622.99 312.43 620.45 313.73 617.2 307.94 614.25 362.58 561.04 367.61 556.3 370.76 625.91 Z" data-county="Kings" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 151.79 311.57 147.59 317.18 147.38 317.43 128.8 336.54 114.22 317.93 93.87 295.19 111.4 246.61 111.48 245.12 122.16 265.04 118.61 264.97 151.79 311.57 Z" data-county="Lake" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 276.92 88.67 333.4 88.9 333.31 234.33 322.09 235.79 289.45 178.15 233.94 161.71 232.46 161.67 233.58 117.57 232.91 113 233.04 103.1 233.07 96.71 233.19 88.21 236.48 88.26 257.64 88.46 276.92 88.67 Z" data-county="Lassen" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 420.68 798.99 445.82 774.2 430.6 738.24 424.6 723.75 518.61 719.95 524.46 719.88 516.13 806.48 517 807.2 490.15 827.54 490 827.65 489.94 827.71 453.69 799.23 420.68 798.99 Z" data-county="Los Angeles" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 329.09 487.3 331.98 484.46 352.25 463.9 361.01 463.8 366.3 449.59 385.03 430.58 387.85 427.78 387.88 427.85 391.03 431.62 410.64 446.73 402.2 455.36 389.91 467.91 347.48 520.56 303.82 526.83 296.99 519.04 297.49 514.23 294.85 508.26 292.48 504.27 289.97 502.6 290.64 501.38 290.28 500.92 295.48 495.78 329.09 487.3 Z" data-county="Madera" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 98.41 372.69 137.75 392.28 103.18 398.79 98.41 372.69 Z" data-county="Marin" fill="#08306b" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 302.78 442.32 302.81 442.31 302.78 442.29 303.77 440.45 302.88 437.2 305.93 438.56 306.16 433.14 331.27 424.6 370.06 415.44 387.83 427.74 387.85 427.78 385.03 430.58 366.3 449.59 361.01 463.8 352.25 463.9 331.98 484.46 328.92 486.88 319.23 479.32 311.26 459.83 308.47 455.29 307.89 452.97 302.78 442.32 Z" data-county="Mariposa" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 114.22 317.93 58.63 324.21 25.81 200.04 45.4 200.76 49.96 200.98 62.38 201.44 62.28 203.92 84.63 204.68 108.97 205.4 108.87 205.49 108.09 223.3 108.13 223.3 111.64 242.07 111.4 246.61 93.87 295.19 114.22 317.93 Z" data-county="Mendocino" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 302.37 442.53 302.78 442.32 307.89 452.97 308.47 455.29 311.26 459.83 319.23 479.32 328.92 486.88 329.09 487.3 295.48 495.78 289.27 501.91 259.98 530.97 259.76 530.74 236.63 508.71 236.56 508.71 236.03 491.58 235.88 491.42 302.37 442.53 Z" data-county="Merced" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 333.4 88.9 276.92 88.67 257.64 88.46 236.48 88.26 224.56 88.12 224.93 63.72 224.77 63.68 225.28 29.19 224.93 11.94 225.72 7.23 333.45 8.35 333.4 88.9 Z" data-county="Modoc" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 361.55 373.42 361.63 373.23 365.66 334.75 504.9 457.2 430.34 458.72 430.31 458.63 410.64 446.73 391.03 431.62 361.55 373.42 Z" data-county="Mono" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 189.03 518.89 202.25 514.9 202.43 515.93 249.77 572.34 265.81 577.17 272.13 584.55 276.57 584.56 275.67 579.01 273.39 573.93 276.51 576.39 276.97 576.35 278.3 577.87 278.44 577.81 278.83 578.24 278.75 578.24 278.56 579.86 282.94 584.65 281.12 594.12 307.94 614.25 313.73 617.2 312.43 620.45 315.55 622.99 315.75 623.52 316.08 626.01 313.17 625.99 224.36 624.66 177.41 554.59 189.03 518.89 Z" data-county="Monterey" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 128.8 336.54 147.38 317.43 147.5 317.57 169.26 352.91 161.25 388.43 144.94 387.99 144.68 387.97 145.47 387.41 147.87 387.53 148.54 380.6 128.8 336.54 Z" data-county="Napa" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 333.1 261.94 332.9 274.74 283.54 274.71 234.44 302.16 234.24 302.15 234.34 293.49 234.5 282.64 235.53 278.56 254.48 266.97 254.75 266.68 282.89 253.7 333.1 261.94 Z" data-county="Nevada" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 517 807.2 519.92 809.57 525.98 814.21 526.15 814.7 540.79 850.07 540.82 850.97 533.92 862.44 490.15 827.54 517 807.2 Z" data-county="Orange" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 332.9 274.74 333.2 299.54 274.64 305.26 244.59 334.41 243.74 334.45 223.6 332.34 217.9 331.79 217.92 330.12 219.06 330.12 219.36 312.75 223.69 305.8 234.04 302.08 234.44 302.16 283.54 274.71 332.9 274.74 Z" data-county="Placer" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 223.73 190.75 219.56 161.45 231.72 161.64 233.94 161.71 289.45 178.15 322.09 235.79 255.81 242.17 250.59 246.32 223.73 190.75 Z" data-county="Plumas" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 526.25 814.49 535.41 798.09 720.79 791.05 793.3 782.59 781.11 847.61 661.84 854.22 657.8 854.4 563.35 857.06 552.4 851.6 552.92 850.15 540.8 850.47 540.79 850.07 526.15 814.7 526.25 814.49 Z" data-county="Riverside" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 253.01 375.52 210.19 395.2 199.5 393.53 208.48 373.8 208.8 373.54 208.62 331.75 208.68 331.52 217.18 331.72 223.6 332.34 243.74 334.45 244.65 334.44 252.89 353.87 253.2 355.27 253.01 375.52 Z" data-county="Sacramento" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 202.43 515.93 202.4 514.83 207.3 514.46 226.24 508.64 236.63 508.71 259.76 530.74 261.31 532.37 278.86 578.22 278.83 578.24 278.44 577.81 278.3 577.87 276.97 576.35 276.51 576.39 273.39 573.93 275.67 579.01 276.57 584.56 272.13 584.55 265.81 577.17 249.77 572.34 202.43 515.93 Z" data-county="San Benito" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 524.46 719.88 527.35 719.83 524.85 622.84 685.24 615.97 771.76 691.98 799 745.23 793.3 782.59 720.79 791.05 535.41 798.09 526.25 814.49 525.98 814.21 519.92 809.57 516.13 806.48 524.46 719.88 Z" data-county="San Bernardino" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 533.92 862.44 540.82 850.97 540.8 850.47 552.92 850.15 552.4 851.6 563.35 857.06 657.8 854.4 659.72 854.32 661.26 934.46 575.86 945.88 557.22 888.62 533.92 862.44 Z" data-county="San Diego" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 144.61 432.54 135.97 432.33 135.24 425.04 142.96 422.45 144.61 432.54 Z" data-county="San Francisco" fill="#08306b" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 210.75 423.06 209.06 406.24 210.19 395.2 253.01 375.52 255.4 383 259.7 396.7 260.67 397.8 260.79 431.57 216.93 456.58 210.75 423.06 Z" data-county="San Joaquin" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 224.36 624.66 313.17 625.99 317.68 626.02 317.7 634.17 317.67 643.42 376.44 696.81 376.54 714.29 375.1 714.29 325.01 693.41 280.32 706.92 224.36 624.66 Z" data-county="San Luis Obispo" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 135.97 432.33 144.61 432.54 164.11 458.26 162.1 474.28 162.66 475.04 162.46 482.07 149.3 484.6 151.08 492.58 135.97 432.33 Z" data-county="San Mateo" fill="#08306b" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 375.1 714.29 379.03 714.26 379.11 727.8 379.2 729.78 379.29 758.62 376.51 766.79 294.65 759.04 280.32 706.92 325.01 693.41 375.1 714.29 Z" data-county="Santa Barbara" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 162.67 475.09 162.1 474.28 164.11 458.26 180.99 458.66 216.85 456.52 216.87 456.54 235.52 491.04 236.03 491.58 236.56 508.71 226.24 508.64 207.3 514.46 162.67 475.09 Z" data-county="Santa Clara" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 207.3 514.46 202.4 514.83 202.25 514.9 189.03 518.89 151.08 492.58 149.3 484.6 162.46 482.07 162.66 475.04 162.67 475.09 207.3 514.46 Z" data-county="Santa Cruz" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 215.85 87.94 220.45 88.1 233.19 88.21 233.07 96.71 233.04 103.1 232.91 113 233.58 117.57 232.46 161.67 231.72 161.64 219.56 161.45 141.73 164.97 131.56 171.2 124.25 167.27 111.04 172.76 106.74 171.77 101.8 173.99 100.57 174.54 99.91 174.36 99.99 174.2 126.8 146.49 145.44 86.62 145.44 86.56 215.85 87.94 Z" data-county="Shasta" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 322.09 235.79 333.31 234.33 333.1 261.94 282.89 253.7 254.75 266.68 254.57 266.85 255.81 242.17 322.09 235.79 Z" data-county="Sierra" fill="#e0e0e0" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 225.72 7.23 224.93 11.94 225.28 29.19 224.77 63.68 224.93 63.72 224.56 88.12 215.85 87.94 145.44 86.56 145.4 86.36 77.05 84.68 76.95 84.67 61.22 63.97 58.75 63.9 71.79 2.86 225.72 7.23 Z" data-county="Siskiyou" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 208.72 373.63 208.48 373.8 199.5 393.53 145.3 389.21 144.66 387.96 144.94 387.99 161.25 388.43 169.26 352.91 201.12 352.57 200.86 373.43 208.72 373.63 Z" data-county="Solano" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 114.22 317.93 128.8 336.54 148.54 380.6 147.87 387.53 145.47 387.41 144.68 387.97 144.66 387.96 145.3 389.21 137.75 392.28 98.41 372.69 58.63 324.21 114.22 317.93 Z" data-county="Sonoma" fill="#08519c" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 301.8 441.32 302.81 442.31 302.37 442.53 235.88 491.42 235.52 491.04 216.87 456.54 216.93 456.58 260.79 431.57 260.67 397.8 261.26 398.46 281.79 422.3 289.02 429.05 301.8 441.32 Z" data-county="Stanislaus" fill="#6baed6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 186.08 274.53 188.3 274.59 207.94 275.71 207.97 275.87 223.69 305.8 219.36 312.75 219.06 330.12 217.92 330.12 217.9 331.79 217.18 331.72 208.68 331.52 208.7 331.41 190.95 312.4 186.08 274.53 Z" data-county="Sutter" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 219.56 161.45 223.73 190.75 176.31 224.85 176.45 225.15 150.55 224.41 142.58 224.16 110.12 223.33 108.09 223.3 108.87 205.49 108.98 205.31 99.86 174.49 99.91 174.36 100.57 174.54 101.8 173.99 106.74 171.77 111.04 172.76 124.25 167.27 131.56 171.2 141.73 164.97 219.56 161.45 Z" data-county="Tehama" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 77 84.69 77.05 84.68 145.4 86.36 145.44 86.62 126.8 146.49 99.99 174.2 99.86 174.49 108.98 205.31 108.97 205.4 84.63 204.68 62.28 203.92 63.32 177.53 63.31 176.78 64.25 151.92 77 84.69 Z" data-county="Trinity" fill="#c6dbef" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 367.61 556.3 368.14 555.75 414.69 530.77 464.37 529.76 464.68 530.01 494.53 624.35 370.76 625.91 367.61 556.3 Z" data-county="Tulare" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 331.83 362.68 361.62 373.25 361.55 373.42 391.03 431.62 387.88 427.85 387.83 427.74 370.06 415.44 331.27 424.6 306.16 433.14 305.93 438.56 302.88 437.2 303.77 440.45 302.78 442.29 301.8 441.32 289.02 429.05 281.99 422.48 331.83 362.68 Z" data-county="Tuolumne" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 376.51 766.79 379.29 758.62 379.2 729.78 379.11 727.8 379.03 714.26 382.33 714.25 395.36 722.81 417.22 722.8 417.25 724.95 425.06 724.86 430.6 738.24 445.82 774.2 420.68 798.99 376.51 766.79 Z" data-county="Ventura" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 169.26 352.91 147.5 317.57 147.59 317.18 151.79 311.57 190.95 312.4 208.7 331.41 208.62 331.75 208.8 373.54 208.72 373.63 200.86 373.43 201.12 352.57 169.26 352.91 Z" data-county="Yolo" fill="#3182bd" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 234.24 302.15 234.04 302.08 223.69 305.8 207.97 275.87 208.01 275.75 250.59 246.32 255.81 242.17 254.57 266.85 254.48 266.97 235.53 278.56 234.5 282.64 234.34 293.49 234.24 302.15 Z" data-county="Yuba" fill="#9ecae1" stroke="#ffffff" stroke-width="2.2"/>
+</g>
+                  </svg>
+                  <div class="mini-legend" aria-hidden="true">
+                    <div class="mini-legend-bar"></div>
+                    <div class="mini-legend-labels">
+                      <span>&lt;25%</span>
+                      <span>35%</span>
+                      <span>45%+</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="spec-bars-title">Statewide Active Billing by Specialty</div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">Behavioral Health</span>
+                      <span class="spec-bar-val">27.3%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 27.3%; background: #C62828;"></div></div>
+                  </div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">Other Surgical</span>
+                      <span class="spec-bar-val">30.7%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 30.7%; background: #D4652F;"></div></div>
+                  </div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">Dental</span>
+                      <span class="spec-bar-val">35.8%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 35.8%; background: #D97706;"></div></div>
+                  </div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">OB/GYN</span>
+                      <span class="spec-bar-val">38.5%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 38.5%; background: #3182BD;"></div></div>
+                  </div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">Primary Care</span>
+                      <span class="spec-bar-val">41.5%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 41.5%; background: #0041A5;"></div></div>
+                  </div>
+
+                  <div class="spec-bar-row">
+                    <div class="spec-bar-meta">
+                      <span class="spec-bar-name">Pharmacy &amp; DME</span>
+                      <span class="spec-bar-val">72.1%</span>
+                    </div>
+                    <div class="spec-bar-track"><div class="spec-bar-fill" style="width: 72.1%; background: #0F766E;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-source-note">
+              <span>Source: HHS Medicaid Spending (2018&ndash;2024) &amp; CMS NPPES</span>
+              <span style="color: var(--color-primary); font-weight: 700;">Click to explore county &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Case Studies & Monthly Peer Review -->
+    <section class="section section-compact" id="methods-and-community">
+      <div class="container container-content">
+        <div class="home-section-header">
+          <h2 class="home-section-title">Weigh Program Tradeoffs and Stress-Test Work in Progress</h2>
+          <p class="home-section-subtitle">
+            Read short, plain-language briefs built on California public records, or bring an active county study to monthly peer review.
+          </p>
         </div>
 
-        <!-- Peer Review Card -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; background: var(--color-bg-warm);">
-          <div>
-            <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
-              Monthly Peer Review Sessions
-            </h3>
-            <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
-              Held the last Wednesday of every month (12:00–1:00 PM PT). A structured working session to present study designs, cost-effectiveness analyses, and policy evaluations for constructive feedback. Presentation slots are open to <a href="/membership/professional" style="color: var(--color-primary); text-decoration: underline;">Professional Members</a>.
-            </p>
-            <div class="peer-chip-list" style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); font-size: var(--font-size-xs); font-family: monospace; color: var(--color-text-secondary);">
-              <span data-peer-date="2026-12-30" style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Dec 30, 2026</span>
-              <span data-peer-date="2027-01-27" style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Jan 27, 2027</span>
-              <span data-peer-date="2027-02-24" style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Feb 24, 2027</span>
-              <span data-peer-date="2027-03-31" style="background: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--color-border-light);">Mar 31, 2027</span>
+        <div class="cards-grid cards-grid-2">
+          <!-- Case Studies Card -->
+          <div class="home-card home-card-warm">
+            <div>
+              <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
+                22 California Policy Case Studies
+              </h3>
+              <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: 0.75rem; line-height: 1.6;">
+                Short open briefs showing how local rent, clinic operating costs, renewal mailings, and one-time relief grants change county budget and care decisions.
+              </p>
+              <div class="topic-link-list" aria-label="Case study topics">
+                <a href="/case-studies?topic=medi-cal" class="topic-row-link">
+                  <span>Medi-Cal &amp; Provider Claims</span>
+                  <span class="topic-row-count">7 briefs &rarr;</span>
+                </a>
+                <a href="/case-studies?topic=budget" class="topic-row-link">
+                  <span>County Public Health Budgets</span>
+                  <span class="topic-row-count">6 briefs &rarr;</span>
+                </a>
+                <a href="/case-studies?topic=food" class="topic-row-link">
+                  <span>Food Security &amp; Cost of Living</span>
+                  <span class="topic-row-count">5 briefs &rarr;</span>
+                </a>
+                <a href="/case-studies?topic=chw" class="topic-row-link">
+                  <span>Community Health Workers</span>
+                  <span class="topic-row-count">4 briefs &rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div>
+              <a href="/case-studies" style="color: var(--color-primary); font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700;">Browse All 22 Case <span class="nowrap-tail">Studies &rarr;</span></a>
             </div>
           </div>
-          <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-light);">
-            <a href="/peer-review" class="card-link font-semibold" style="color: var(--color-primary); font-weight: 700;">Request a Member Presentation Slot →</a>
+
+          <!-- Peer Review Card -->
+          <div class="home-card home-card-warm">
+            <div>
+              <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
+                Monthly Peer Review Sessions
+              </h3>
+              <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: 0.75rem; line-height: 1.6;">
+                Held the last Wednesday of each month (12:00&ndash;1:00 PM PT). Economists share study designs, cost analyses, and county evaluations for candid feedback&mdash;including past talks like Tim Brown on public health spending and hospital stays. <a href="/membership/professional" style="color: var(--color-primary); text-decoration: underline;">Professional Members</a> present and attend working sessions; public webinars are open to all.
+              </p>
+              <div class="peer-schedule-block">
+                <div class="peer-schedule-label">Upcoming Last-Wednesday Sessions (12:00 PM PT)</div>
+                <div class="peer-dates-inline peer-chip-list">
+                  <span class="peer-date-item" data-peer-date="2027-01-27">Jan 27, 2027</span>
+                  <span class="peer-date-item" data-peer-date="2027-02-24">Feb 24, 2027</span>
+                  <span class="peer-date-item" data-peer-date="2027-03-31">Mar 31, 2027</span>
+                  <span class="peer-date-item" data-peer-date="2027-04-28">Apr 28, 2027</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <a href="/peer-review" style="color: var(--color-primary); font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700;">View Schedule &amp; Request a <span class="nowrap-tail">Slot &rarr;</span></a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Section 3: Membership -->
-  <section class="section section-compact section-alt" id="membership">
-    <div class="container container-content">
-      <div class="section-header section-header-left">
-        <h2 class="section-title">Membership</h2>
-        <p class="section-subtitle">
-          Connecting economists, analysts, and public health practitioners across California.
-        </p>
-      </div>
+    <!-- Section 3: Membership -->
+    <section class="section section-compact section-alt" id="membership">
+      <div class="container container-content">
+        <div class="home-section-header">
+          <h2 class="home-section-title">Join California&rsquo;s Public Health Economics Network</h2>
+          <p class="home-section-subtitle">
+            All case studies and county tools are open to everyone with no login required. Join to get new brief alerts, webinar invitations, or peer review access.
+          </p>
+        </div>
 
-      <div class="cards-grid cards-grid-2" style="margin-bottom: var(--space-xl);">
-        <!-- Community Access -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-lg);">
-              Community Access (Free)
-            </h3>
-            <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
-              Full access to all open-access California public health case studies, public webinars, and open empirical models.
-            </p>
+        <div class="cards-grid cards-grid-2" style="margin-bottom: 1.75rem;">
+          <!-- Community Member -->
+          <div class="home-card">
+            <div>
+              <div class="member-role-kicker kicker-teal">For Health Officers, Agency Staff &amp; Partners</div>
+              <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
+                Community Member (Free)
+              </h3>
+              <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
+                Open to anyone working in or following California public health. Receive email notices when new case studies and county data updates publish, plus invitations to public webinars and learning labs.
+              </p>
+            </div>
+            <div class="card-footer-divider">
+              <a href="/membership/community" class="btn btn-outline-dark" style="width: 100%; text-align: center;"><span>Join as Community Member&nbsp;&rarr;</span></a>
+            </div>
           </div>
-          <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-light);">
-            <a href="/membership/community" class="btn btn-outline-dark" style="width: 100%; text-align: center;">Join as Community Member →</a>
+
+          <!-- Professional Membership -->
+          <div class="home-card">
+            <div>
+              <div class="member-role-kicker kicker-blue">For Economists (PhD, PhD Student, or Master&rsquo;s)</div>
+              <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-xl);">
+                Professional Membership
+              </h3>
+              <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
+                For economists with doctoral or master&rsquo;s training in economics or econometrics. Present work in monthly peer review, join working groups, and access the member webinar archive. Applications reviewed within 5 business days.
+              </p>
+            </div>
+            <div class="card-footer-divider">
+              <a href="/membership/professional" class="btn btn-primary" style="width: 100%; text-align: center;"><span>Apply as Professional Member&nbsp;&rarr;</span></a>
+            </div>
           </div>
         </div>
 
-        <!-- Professional Membership -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 class="card-title" style="margin-top: 0; font-size: var(--font-size-lg);">
-              Professional Membership
-            </h3>
-            <p class="card-text" style="color: var(--color-text-secondary); margin-bottom: var(--space-md); line-height: 1.6;">
-              Monthly peer review sessions, working groups, methods collaboration, and directory listing.
-            </p>
-          </div>
-          <div style="padding-top: var(--space-md); border-top: 1px solid var(--color-border-light);">
-            <a href="/membership/professional" class="btn btn-primary" style="width: 100%; text-align: center;">Apply for Professional Membership →</a>
-          </div>
+        <div class="about-governance-strip">
+          <span>Founded in 2024 by economists supporting state and local public health departments across California.</span>
+          <a href="/about">About CAPHE Mission &amp; <span class="nowrap-tail">Governance &rarr;</span></a>
         </div>
       </div>
-
-      <div>
-        <a href="/about" class="btn btn-outline-dark">About CAPHE Mission &amp; Governance →</a>
-      </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -327,19 +1022,30 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 California Association of Public Health Economists. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.875rem;">
-          <a href="/privacy" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> ·
-          <a href="/terms" style="color: rgba(255,255,255,0.7);">Terms of Use</a>
-        </p>
+        <div>
+          <p>&copy; 2026 California Association of Public Health Economists. All rights reserved.</p>
+          <div class="footer-legal-inline">
+            <a href="/privacy">Privacy Policy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms">Terms of Use</a>
+          </div>
+        </div>
         <div class="footer-social">
-          <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" aria-label="LinkedIn">in</a>
-          <a href="https://bsky.app/profile/caphegroup.org" aria-label="Bluesky">BS</a>
+          <a href="https://www.linkedin.com/company/california-association-of-public-health-economists/" aria-label="CAPHE on LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </a>
+          <a href="https://bsky.app/profile/caphegroup.org" aria-label="CAPHE on Bluesky">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="/src/frontend/js/main.js?v=13"></script>
+  <script src="/src/frontend/js/main.js?v=14"></script>
 </body>
 </html>

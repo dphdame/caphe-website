@@ -102,7 +102,8 @@ const PAGES = {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Case Studies', url: `${BASE}/case-studies` },
           { '@type': 'ListItem', position: 2, name: 'Access Explorer', url: `${BASE}/tools/access-explorer` },
-          { '@type': 'ListItem', position: 3, name: 'Health Economics Data Sources', url: `${BASE}/resources/health-economics-data-sources` },
+          { '@type': 'ListItem', position: 3, name: 'CHW County Briefing', url: `${BASE}/tools/chw-county-story` },
+          { '@type': 'ListItem', position: 4, name: 'Health Economics Data Sources', url: `${BASE}/resources/health-economics-data-sources` },
         ],
       },
     },

@@ -50,8 +50,8 @@ function verifyAllCaseStudiesAndFigures() {
     stateChw.chw_loaded_cost === 103719 &&
     stateChw.chw_ongoing_cost === 101369 &&
     stateChw.chw_promotora_cost === 98469 &&
-    stateChw.ffs_share_low_pct === 6.5 &&
-    stateChw.ffs_share_high_pct === 9.8 &&
+    stateChw.ffs_share_low_pct === 5.5 &&
+    stateChw.ffs_share_high_pct === 8.2 &&
     stateChw.scen4_gross_societal_offset === 34900,
     'CHW benchmark JSON values mismatch'
   );
@@ -148,7 +148,7 @@ function verifyAllCaseStudiesAndFigures() {
   const CASE_STUDY_CHECKS = {
     // Wave 2 (3 case studies)
     'chw-health-outcomes': {
-      tokens: ['$103,719', '6.5% to 9.8%', '$6,775 to $10,162', '$107,006', '$291,171', '$182,333', '+3.00 QALYs', '+4.09 QALYs', '+8.18 QALYs', '+$3,287 net cash', '+$187,452 net cash', '+$80,964 net cash', '$7,771 / QALY', '$63,569 net outlay'],
+      tokens: ['$103,719', '5.5% to 8.2%', '$5,679 to $8,531', '$107,006', '$291,171', '$182,333', '+3.00 QALYs', '+4.09 QALYs', '+8.18 QALYs', '+$3,287 net cash', '+$187,452 net cash', '+$80,964 net cash', '$7,771 / QALY', '$63,569 net outlay'],
       bars: [92, 100, 96, 88]
     },
     'medicaid-expansion': {
@@ -243,7 +243,7 @@ function verifyAllCaseStudiesAndFigures() {
       bars: [62, 72, 38, 98]
     },
     'sensitivity-analysis-cea': {
-      tokens: ['0.85 yr | 1.30 cumul fewer', '2.38 yr | 4.32 cumul fewer', '$6.3M', '$13.6M', '$20.7M', '$420,168', '$231,481', '5.4:1', '15.0:1', '32.4:1', '49.3:1', '$6,775', '$10,162', '$107,006', '$291,171'],
+      tokens: ['0.85 yr | 1.30 cumul fewer', '2.38 yr | 4.32 cumul fewer', '$6.3M', '$13.6M', '$20.7M', '$420,168', '$231,481', '5.4:1', '15.0:1', '32.4:1', '49.3:1', '$5,679', '$8,531', '$107,006', '$291,171'],
       bars: [9, 30, 66, 100]
     }
   };

@@ -145,16 +145,16 @@ https://www.caphegroup.org/case-studies/study-design-ladder`,
     scheduledLabel: 'Mon, Jan 11, 2027 · 7:00 AM PST',
     url: 'https://www.caphegroup.org/case-studies/chw-health-outcomes',
     tetsUrl: 'https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/',
-    text: `Can fixed Medi-Cal visit fees cover the full cost of county Community Health Workers? Medi-Cal pays $31.74 per 30-minute group visit, while counties pay $92,684 to $122,102 per worker across 58 counties.
+    text: `Can fixed Medi-Cal visit fees cover the full cost of county Community Health Workers? Medi-Cal pays $26.66 per 30-minute 1-on-1 visit ($12.66 or $9.46 per member in groups), while modeled county worker costs run $92,684 to $122,111 across 58 counties.
 
-Suppose one worker ($103,719 median cost) serves 55 high-need patients and matches trial drops in hospital stays. In our staffing model, visit fees cover 6.5% to 9.8% of pay ($6,775 to $10,162). Meanwhile, Year-1 hospital savings reach $107,006 in plan claims or $291,171 in bed costs. On a separate row, two-year health gains add +3.00 QALYs (+8.18 QALYs for 150-adult outreach at $7,771 per QALY).
+Suppose one worker ($103,719 statewide cost) serves 55 high-need patients and matches trial drops in hospital stays. In our staffing model, visit fees cover 5.5% to 8.2% of pay ($5,679 to $8,531). Meanwhile, Year-1 hospital savings reach $107,006 in plan claims or $291,171 in bed costs. On a separate row, two-year health gains add +3.00 QALYs (+8.18 QALYs for 150-adult outreach at $7,771 per QALY).
 
 Hospital savings go to plans and hospitals, not the hiring clinic. Counties can pair plan contracts with outreach grants.
 
 Read the full case study:
 Case Study: https://www.caphegroup.org/case-studies/chw-health-outcomes
 Companion Analysis: https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/`,
-    blueskyText: `Suppose one care worker ($103,719 cost) serves 55 high-need patients. Fixed $31.74 Medi-Cal fees cover 6.5% to 9.8% of pay. Modeled Year-1 hospital savings reach $107,006 for plans ($291,171 bed cost).\nhttps://www.caphegroup.org/case-studies/chw-health-outcomes`
+    blueskyText: `Suppose one care worker ($103,719 cost) serves 55 high-need patients. Fixed $26.66 Medi-Cal fees cover 5.5% to 8.2% of pay. Modeled Year-1 hospital savings reach $107,006 for plans ($291,171 bed cost).\nhttps://www.caphegroup.org/case-studies/chw-health-outcomes`
   },
   {
     id: 2008,

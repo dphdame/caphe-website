@@ -325,7 +325,7 @@ function registerTests() {
     assert.deepStrictEqual(noindexSchemaReferences(), []);
   });
   test('CAPHE schema uses the current LinkedIn entity, topic, and indexable tool', assertSchemaEntities);
-  test('resources ItemList contains the three indexable resources in order', () => {
+  test('resources ItemList contains the four indexable resources in order', () => {
     const nodes = schemaNodes(H.read(path.join(H.PUBLIC, 'resources.html')), 'resources.html');
     const list = nodes.find(node => H.typeList(node).includes('CollectionPage'))?.mainEntity;
     assert.ok(H.typeList(list).includes('ItemList'));
@@ -334,7 +334,8 @@ function registerTests() {
     ]), [
       [1, 'Case Studies', '/case-studies'],
       [2, 'Access Explorer', '/tools/access-explorer'],
-      [3, 'Health Economics Data Sources', '/resources/health-economics-data-sources'],
+      [3, 'CHW County Briefing', '/tools/chw-county-story'],
+      [4, 'Health Economics Data Sources', '/resources/health-economics-data-sources'],
     ]);
   });
   test('organization schema --check accepts the checked-in inputs without writing', () => assertSchemaCheck());
@@ -368,11 +369,11 @@ function registerTests() {
     ).map(({ file }) => file);
     assert.deepStrictEqual(offenders, []);
   });
-  test('resources.html showcases the three core CAPHE resources without the legacy External Resources grid', () => {
+  test('resources.html showcases the four core CAPHE resources without the legacy External Resources grid', () => {
     const html = H.read(path.join(H.PUBLIC, 'resources.html'));
     assert.doesNotMatch(html, /id=["']external-resources["']/i);
     const body = H.bodyMinusChrome(html);
-    for (const target of ['/case-studies', '/tools/access-explorer', '/resources/health-economics-data-sources']) {
+    for (const target of ['/case-studies', '/tools/access-explorer', '/tools/chw-county-story', '/resources/health-economics-data-sources']) {
       assert.ok(new RegExp('href=["\']' + target + '["\']', 'i').test(body), 'resources.html missing card for ' + target);
     }
   });

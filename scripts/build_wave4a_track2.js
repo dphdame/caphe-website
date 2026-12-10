@@ -697,7 +697,7 @@ const modules = [
         visibleLabel: 'Statewide Analysis of Community Health Worker Pay',
         title: 'Why Flat Medi-Cal Rates Underfund Community Health Care',
         url: 'https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/',
-        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $31.74 Medi-Cal fee schedule covers 3.2% to 8.9% of estimated field worker costs.'
+        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $26.66 one-on-one Medi-Cal fee schedule cannot cover full field worker costs.'
       }
     ],
     tier: 'community',
@@ -899,7 +899,7 @@ const modules = [
     ],
     related: [
       { slug: 'food-affordability-tradeoffs', title: 'Subtracting Local Rent From Pay Shows High Food Costs Above Poverty Limits', note: 'Case study comparing pre-rent and post-rent area estimates across Marin, Fresno, Nevada, and Santa Clara' },
-      { slug: 'chw-health-outcomes', title: 'Fixed Medi-Cal Visit Fees Pay Less Than One Tenth of County Care Worker Costs', note: 'Case study showing how fixed $31.74 Medi-Cal CHW fees compare with county wage costs' },
+      { slug: 'chw-health-outcomes', title: 'Fixed Medi-Cal Visit Fees Pay Less Than One Tenth of County Care Worker Costs', note: 'Case study showing how fixed $26.66 Medi-Cal CHW fees compare with county wage costs' },
       { slug: 'measurement-error-claims', title: 'Matching Paid Medicaid Claims With Federal and State Ban Lists Finds Providers One List Leaves Out', note: 'Case study examining Medicaid billing claims and state and federal ban lists' }
     ]
   },

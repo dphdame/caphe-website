@@ -715,7 +715,7 @@ ${cells}
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
           <span class="block text-xs font-bold text-slate-700">Annual Worker Cost</span>
           <span id="chwWageStat" class="block font-mono text-base sm:text-lg font-bold text-slate-950 mt-0.5">$103,719 / yr</span>
-          <span id="chwWageSub" class="block text-xs text-slate-600 mt-1 leading-snug">$54,000 base &middot; 6.5% to 9.8% from visits</span>
+          <span id="chwWageSub" class="block text-xs text-slate-600 mt-1 leading-snug">$54,000 base &middot; 5.5% to 8.2% from visits</span>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
           <span class="block text-xs font-bold text-slate-700">Year-1 Hospital Savings*</span>
@@ -764,8 +764,8 @@ ${cells}
             <!-- Bar 2: Direct Medi-Cal Per-Visit Billing -->
             <text x="12" y="104" fill="#0F172A" font-size="12" font-weight="700">2. Direct Medi-Cal Visit Pay*</text>
             <rect x="230" y="86" width="380" height="24" rx="4" fill="#E2E8F0"/>
-            <rect id="chwBarVisit" x="230" y="86" width="10" height="24" rx="4" fill="#D97706"/>
-            <text id="chwBarVisitVal" x="248" y="103" fill="#92400E" font-size="12" font-weight="700">$6,775 to $10,162 / yr (6.5% to 9.8%)</text>
+            <rect id="chwBarVisit" x="230" y="86" width="9" height="24" rx="4" fill="#D97706"/>
+            <text id="chwBarVisitVal" x="247" y="103" fill="#92400E" font-size="12" font-weight="700">$5,679 to $8,531 / yr (5.5% to 8.2%)</text>
             <!-- Bar 3: Year-1 Hospital Savings Offset -->
             <text id="chwBarOffsetLabel" x="12" y="152" fill="#0F172A" font-size="12" font-weight="700">3. Year-1 Hospital Savings*</text>
             <rect x="230" y="134" width="380" height="24" rx="4" fill="#E2E8F0"/>
@@ -825,8 +825,8 @@ ${cells}
             let qalys = 0;
             let eventsText = '';
             let visitPct = c.ffs_share_low_pct + '% to ' + c.ffs_share_high_pct + '% from visits';
-            let visitHighDollar = 10162;
-            let visitBarText = '$6,775 to $10,162 / yr (' + c.ffs_share_low_pct + '% to ' + c.ffs_share_high_pct + '%)';
+            let visitHighDollar = 8531;
+            let visitBarText = '$5,679 to $8,531 / yr (' + c.ffs_share_low_pct + '% to ' + c.ffs_share_high_pct + '%)';
             if (curScen === 1) {
               loaded = c.chw_loaded_cost;
               gross = Math.round(107006 * curMult);
@@ -842,20 +842,20 @@ ${cells}
               gross = Math.round(182333 * curMult);
               qalys = 4.09 * curMult;
               eventsText = '~' + Math.round(23.1 * curMult) + ' ER visits, ~' + Math.round(7.88 * curMult) + ' stays avoided';
-              const clinicPct = ((46561 / loaded) * 100).toFixed(1);
+              const clinicPct = ((39110 / loaded) * 100).toFixed(1);
               visitPct = clinicPct + '% from clinic visits';
-              visitHighDollar = 46561;
-              visitBarText = '$46,561 / yr (' + clinicPct + '% from clinic visits)';
+              visitHighDollar = 39110;
+              visitBarText = '$39,110 / yr (' + clinicPct + '% from clinic visits)';
             } else {
               loaded = c.chw_promotora_cost;
               gross = Math.round(c.scen4_gross_societal_offset * curMult);
               qalys = 8.18 * curMult;
               eventsText = '~' + (c.scen4_avoided_ed * curMult).toFixed(1) + ' ER visits, ~' + (c.scen4_avoided_ip * curMult).toFixed(1) + ' stays avoided';
-              const lowP = ((3388 / loaded) * 100).toFixed(1);
-              const highP = ((6348 / loaded) * 100).toFixed(1);
+              const lowP = ((2853 / loaded) * 100).toFixed(1);
+              const highP = ((5332 / loaded) * 100).toFixed(1);
               visitPct = lowP + '% to ' + highP + '% from visits';
-              visitHighDollar = 6348;
-              visitBarText = '$3,388 to $6,348 / yr (' + lowP + '% to ' + highP + '%)';
+              visitHighDollar = 5332;
+              visitBarText = '$2,853 to $5,332 / yr (' + lowP + '% to ' + highP + '%)';
             }
             const net = gross - loaded;
             const qalyVal = Math.round(qalys * 100000);

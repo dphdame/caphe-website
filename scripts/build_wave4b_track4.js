@@ -938,7 +938,7 @@ const modules = [
         visibleLabel: 'California Care Worker Pay Analysis',
         title: 'Why Flat Medi-Cal Rates Underfund Community Health Care',
         url: 'https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/',
-        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $31.74 Medi-Cal fee covers 3.2% to 8.9% of modeled field care worker costs.'
+        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $26.66 one-on-one Medi-Cal fee cannot cover full modeled field care worker costs.'
       }
     ],
     tier: 'public',
@@ -965,7 +965,7 @@ const modules = [
     endnotes: [
       '<strong>Federal Death-Risk Values (2025).</strong> <a href="https://aspe.hhs.gov/reports/guidelines-regulatory-impact-analysis" target="_blank" rel="noopener noreferrer" class="text-[#0041A5] underline">HHS ASPE 2025 Guidelines for Regulatory Impact Analysis</a> set low ($6.3M), middle ($13.6M), and high ($20.7M) Value of a Statistical Life (VSL) rates. Using the <a href="https://www.epa.gov/environmental-economics/mortality-risk-valuation" target="_blank" rel="noopener noreferrer" class="text-[#0041A5] underline">U.S. EPA VSL</a> of $11.2M implies $26.70 per $1 (26.7:1) yearly and $48.40 (48.4:1) over 13 years if spending caused fewer deaths (13-year adjusted p = 0.067, above 0.05).',
       '<strong>County Death-Rate Links and Uncertainty Ranges.</strong> <a href="/tools/lha-calculator/methodology" class="text-[#0041A5] underline">CAPHE Local Health Authority (LHA) Methodology (Cholette et al., 2026)</a> reports the pre-2020 yearly county link of 2.38 fewer deaths per 100,000 per $10 (unadjusted 95% range -3.91 to -0.85). If causal, cost per death avoided is $420,168, giving 15.0:1 to 49.3:1 across HHS values and 5.4:1 in the unadjusted low case. Over 13-year changes, the link is 4.32 fewer deaths (unadjusted p = 0.0052; adjusted p = 0.067, above 0.05; unadjusted 95% range -7.34 to -1.30). If causal, cost per death avoided is $231,481, giving 27.2:1 to 89.4:1 across HHS values (adjusted p = 0.067) and 8.2:1 using the unadjusted -1.30 bound.',
-      '<strong>Payments and Savings Compared With Care Worker Costs.</strong> <a href="https://www.dhcs.ca.gov/formsandpubs/laws/Pages/CalAIM-SPA.aspx" target="_blank" rel="noopener noreferrer" class="text-[#0041A5] underline">DHCS SPA 22-0001</a> per-visit fees pay $6,775 to $10,162 per year (6.5% to 9.8% of a $103,719 worker position). By contrast, Medi-Cal plan hospital savings equal $107,006 (103.2%) and hospital savings across all payers equal $291,171 (280.7%).'
+      '<strong>Payments and Savings Compared With Care Worker Costs.</strong> <a href="https://www.dhcs.ca.gov/formsandpubs/laws/Pages/CalAIM-SPA.aspx" target="_blank" rel="noopener noreferrer" class="text-[#0041A5] underline">DHCS SPA 22-0001</a> per-visit fees pay $5,679 to $8,531 per year (5.5% to 8.2% of a $103,719 worker position). By contrast, Medi-Cal plan hospital savings equal $107,006 (103.2%) and hospital savings across all payers equal $291,171 (280.7%).'
     ],
     block2: {
       title: 'One Dollar Value vs. Tested Range of Federal Values',
@@ -1059,8 +1059,8 @@ const modules = [
           label: 'Separate Worker Cost Case ($103,719)*',
           modeled: true,
           cells: [
-            { val: '$6,775 (213 billable service units)' },
-            { val: '$10,162 (320 billable service units)' },
+            { val: '$5,679 (213 billable service units)' },
+            { val: '$8,531 (320 billable service units)' },
             { val: '$107,006 (Medi-Cal plan savings)' },
             { val: '$291,171 (all-payer hospital savings)' }
           ]
@@ -1138,7 +1138,7 @@ const modules = [
       ],
       notesTitle: 'Table 2 Notes: Inputs, Calculations, Time Spans, and Separate Measures',
       notesBullets: [
-        '<strong>Observed Links and Published Inputs.</strong> County death-rate links (-2.38 yearly per $10, SE = 0.78 per $10, unadjusted 95% range [-3.91, -0.85]; -4.32 over 13-year changes per $10, SE = 1.54 per $10, unadjusted p = 0.0052, adjusted p = 0.067, unadjusted 95% range [-7.34, -1.30]; and -5.31 in the Lewbel two-step check) come from CAPHE LHA files. Federal death-risk values follow 2025 HHS guidance ($6.3M, $13.6M, $20.7M) and EPA ($11.2M). Care worker inputs ($103,719 full-time worker cost with pay and benefits; $6,775 to $10,162 visit pay for 213 to 320 units under DHCS SPA 22-0001; $107,006 Medi-Cal plan savings; $291,171 hospital savings across payers) come from CAPHE CHW study files.',
+        '<strong>Observed Links and Published Inputs.</strong> County death-rate links (-2.38 yearly per $10, SE = 0.78 per $10, unadjusted 95% range [-3.91, -0.85]; -4.32 over 13-year changes per $10, SE = 1.54 per $10, unadjusted p = 0.0052, adjusted p = 0.067, unadjusted 95% range [-7.34, -1.30]; and -5.31 in the Lewbel two-step check) come from CAPHE LHA files. Federal death-risk values follow 2025 HHS guidance ($6.3M, $13.6M, $20.7M) and EPA ($11.2M). Care worker inputs ($103,719 full-time worker cost with pay and benefits; $5,679 to $8,531 visit pay for 213 to 320 units under DHCS SPA 22-0001; $107,006 Medi-Cal plan savings; $291,171 hospital savings across payers) come from CAPHE CHW study files.',
         '<strong>How County Value per Dollar Is Calculated (Unit A).</strong> If $10 more in county public health spending per resident caused the estimated decrease in deaths, value per dollar equals <code>(fewer deaths per 100,000 / 100,000) &times; federal value / $10</code>. At 2.38 fewer deaths per 100,000 and $13.6M, this gives <code>0.0000238 &times; $13,600,000 / $10 = 32.4:1</code> ($420,168 per death avoided). Equal benefits and costs (1.0:1) would require 0.0735 fewer deaths per 100,000 at $13.6M.',
         '<strong>Why County Results and Worker Costs Stay Separate.</strong> The county cases show how changing the death estimate or federal dollar value changes resident health value if causal. The worker cases show how clinic fees and hospital savings compare with one $103,719 worker position by payer. Their dollar amounts are never added together.'
       ]
@@ -1146,7 +1146,7 @@ const modules = [
     synthesis: {
       title: 'Keeping Death-Risk Dollar Rates Apart From Causal Checks and Clinic Pay',
       p1: 'Boards should check whether spending caused fewer deaths and how wide the 13-year range is. Across 2025 HHS values ($6.3M to $20.7M), all three rates exceed cost if spending caused fewer deaths. These figures are resident health values, not cash paid to counties. If causal, the -2.38 yearly link spans 15.0:1 to 49.3:1 (32.4:1 middle, or $420,168 per death). Under that rule, the -4.32 13-year link (adjusted p = 0.067, above 0.05) spans 27.2:1 to 89.4:1 (58.8:1 middle). Pairing unadjusted bounds with $6.3M gives 5.4:1 yearly and 8.2:1 over 13 years.',
-      p2: 'For care workers, changing who pays matters more than billing more clinic visits. Raising service units by 50%, from 213 to 320, moves paid worker costs from 6.5% ($6,775) to 9.8% ($10,162) of $103,719. By contrast, savings from fewer hospital stays reach 103.2% ($107,006) for Medi-Cal plans. Across all hospital payers, hospital stay savings reach 280.7% ($291,171). Thus, county estimates depend on causal proof and 13-year bounds (adjusted p = 0.067), while worker teams need plan contracts.'
+      p2: 'For care workers, changing who pays matters more than billing more clinic visits. Raising service units by 50%, from 213 to 320, moves paid worker costs from 5.5% ($5,679) to 8.2% ($8,531) of $103,719. By contrast, savings from fewer hospital stays reach 103.2% ($107,006) for Medi-Cal plans. Across all hospital payers, hospital stay savings reach 280.7% ($291,171). Thus, county estimates depend on causal proof and 13-year bounds (adjusted p = 0.067), while worker teams need plan contracts.'
     },
     methodologyParagraphs: [
       '<strong>How the Estimates Were Made: Observed County Results and Published Federal Values.</strong> Unit A ratios and dollar figures (5.4:1 to 49.3:1 yearly, 8.2:1 in the unadjusted case, 27.2:1 to 89.4:1 over 13 years with adjusted p = 0.067, and $420,168 and $231,481 per death avoided) are calculated from fixed inputs, assuming spending caused fewer deaths. They combine pre-2020 California county links (-2.38 yearly, unadjusted 95% range [-3.91, -0.85]; -4.32 over 13 years, unadjusted p = 0.0052, adjusted p = 0.067, unadjusted 95% range [-7.34, -1.30]) with 2025 HHS values ($6.3M, $13.6M, $20.7M). Unit B worker ratios (0.07:1 to 2.81:1) use Medi-Cal fees set by law, California worker cost estimates, and hospital savings.',
@@ -1163,7 +1163,7 @@ const modules = [
       },
       {
         question: 'Why are care worker cost comparisons kept separate from death-risk dollar ratios?',
-        answer: 'County ratios estimate resident health value only if spending caused fewer deaths. They do not show cash paid to counties. Worker rows instead compare visit fees ($6,775-$10,162) and hospital stay savings ($107,006-$291,171) with one $103,719 worker. Keeping them apart shows worker teams need Medi-Cal plan contracts, not VSL talks.'
+        answer: 'County ratios estimate resident health value only if spending caused fewer deaths. They do not show cash paid to counties. Worker rows instead compare visit fees ($5,679-$8,531) and hospital stay savings ($107,006-$291,171) with one $103,719 worker. Keeping them apart shows worker teams need Medi-Cal plan contracts, not VSL talks.'
       }
     ],
     related: [

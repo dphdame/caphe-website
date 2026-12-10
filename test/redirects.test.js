@@ -41,7 +41,7 @@ before(async () => {
 after(() => { if (srv) srv.kill('SIGKILL'); });
 
 test('canonical clean URLs serve 200', async () => {
-  for (const p of ['/', '/about', '/case-studies', '/case-studies/chw-health-outcomes', '/tools/access-explorer', '/tools/lha-calculator/methodology', '/tools/pfl-simulator']) {
+  for (const p of ['/', '/about', '/case-studies', '/case-studies/chw-health-outcomes', '/tools/access-explorer', '/tools/lha-calculator/methodology', '/tools/pfl-simulator', '/tools/chw-county-story']) {
     assert.equal((await get(p)).status, 200, `${p} should be 200`);
   }
 });

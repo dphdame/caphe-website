@@ -1667,7 +1667,7 @@ const wave3Modules = [
         visibleLabel: 'Statewide CHW Fee Schedule Analysis',
         title: 'Why Flat Medi-Cal Rates Underfund Community Health Care',
         url: 'https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/',
-        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $31.74 Medi-Cal visit fee pays 3.2% to 8.9% of modeled community health worker costs.'
+        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $26.66 one-on-one Medi-Cal visit fee cannot cover full community health worker costs.'
       }
     ],
     tier: 'community',
@@ -1907,14 +1907,14 @@ const wave3Modules = [
         visibleLabel: 'Statewide CHW Fee Schedule Analysis',
         title: 'Why Flat Medi-Cal Rates Underfund Community Health Care',
         url: 'https://tooearlytosay.com/research/health-policy/chw-spatial-financing-medi-cal/',
-        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $31.74 Medi-Cal visit fee pays 3.2% to 8.9% of modeled community health worker costs.'
+        claimCovered: 'Across 58 California counties and 9,039 census tracts, a fixed $26.66 one-on-one Medi-Cal visit fee cannot cover full community health worker costs.'
       }
     ],
     tier: 'community',
     briefType: 'Program Cost &amp; Impact Model &middot; Community Health Workers',
     trackEyebrow: 'Track 3: Resource Allocation &amp; Economic Value &middot; Year-One Setup Costs Compared With Five-Year Cost per QALY',
-    pageTitle: 'Year-1 Setup vs. Five-Year Cost per QALY | CAPHE',
-    metaDescription: 'Compare 5-year Community Health Worker cost per healthy year ($36,089 operating, $37,712 with setup) and net value (+$12.80M at $100K per QALY).',
+    pageTitle: 'Cost-Effectiveness Ratio: CHW Cost per QALY, 5 Years',
+    metaDescription: 'See how five-year contracts lower Community Health Worker cost per QALY from $48,202 in Year 1 to $37,712, adding $12.80M in net value at $100,000 per QALY.',
     h1: 'Five-Year Contracts Divide First-Year Care Team Setup Costs Across Five Years of Care',
     subtitle: 'Comparing Year-1 hiring and setup costs with five-year ongoing and full costs per healthy year gained.',
     openingBeats: [
